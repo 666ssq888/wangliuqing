@@ -1,0 +1,136 @@
+/* =========================================================
+   全局样式表  global.css
+   课程作业：仿小红书 Web 页面（深色模式）
+   作者：王柳晴   学号：24002120127
+   说明：全局通用样式统一在 :root 定义变量，类名统一带 wlq 前缀
+   ========================================================= */
+
+/* ---------- 全局变量（全局CSS设计） ---------- */
+:root {
+  --wlq-bg: #0c0c0c;              /* 页面背景 */
+  --wlq-card-bg: #1c1c1c;         /* 卡片背景 */
+  --wlq-text: #f5f5f5;            /* 主文字 */
+  --wlq-text-sub: #8c8c8c;        /* 次要文字 */
+  --wlq-red: #ff2442;             /* 小红书红 */
+  --wlq-line: #2b2b2b;            /* 分割线 */
+  --wlq-header-h: 48px;           /* 顶部导航高度 */
+  --wlq-tabbar-h: 54px;           /* 底部导航高度 */
+  --wlq-font: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+/* ---------- 全局重置 ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+ul, li { list-style: none; }
+a { color: inherit; text-decoration: none; }
+img { display: block; width: 100%; }
+button { border: none; background: none; color: inherit; font-family: inherit; cursor: pointer; }
+
+body {
+  font-family: var(--wlq-font);
+  background: var(--wlq-bg);
+  color: var(--wlq-text);
+  max-width: 480px;               /* 手机版宽度 */
+  margin: 0 auto;
+  min-height: 100vh;
+}
+
+/* 页面主体预留底部导航高度 */
+.wlq-page {
+  padding-bottom: calc(var(--wlq-tabbar-h) + 12px);
+}
+
+/* =========================================================
+   底部导航栏（首页 / 市集 / 发布 / 消息 / 我）
+   ========================================================= */
+.wlq-tabbar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  height: var(--wlq-tabbar-h);
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  border-top: 1px solid #161616;
+  z-index: 100;
+}
+
+.wlq-tab-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 10px;
+  color: #fff;
+  position: relative;
+  padding: 4px 0;
+}
+
+.wlq-tab-item svg {
+  width: 22px;
+  height: 22px;
+  stroke: #fff;
+  fill: none;
+  stroke-width: 1.6;
+}
+
+/* 选中态 */
+.wlq-tab-item.wlq-active { color: #fff; font-weight: 600; }
+.wlq-tab-item.wlq-active svg { stroke-width: 2.2; }
+
+/* 消息红点 */
+.wlq-dot::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  right: -4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--wlq-red);
+}
+
+/* 中间发布按钮（红色圆角方块 + 白色加号） */
+.wlq-publish-btn {
+  width: 46px;
+  height: 34px;
+  background: var(--wlq-red);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wlq-publish-btn svg {
+  width: 20px;
+  height: 20px;
+  stroke: #fff;
+  stroke-width: 2.4;
+  fill: none;
+}
+
+/* =========================================================
+   通用顶部标题栏（消息 / 我的 页使用）
+   ========================================================= */
+.wlq-nav {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  height: var(--wlq-header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  background: rgba(12, 12, 12, .92);
+  backdrop-filter: blur(8px);
+}
+
+.wlq-nav-title { font-size: 17px; font-weight: 600; }
+
+.wlq-nav-actions { display: flex; align-items: center; gap: 20px; }
+.wlq-nav-actions svg { width: 22px; height: 22px; stroke: #fff; fill: none; stroke-width: 1.8; }
+
+/* ---------- 通用次要文字 ---------- */
+.wlq-sub-text { color: var(--wlq-text-sub); font-size: 12px; }

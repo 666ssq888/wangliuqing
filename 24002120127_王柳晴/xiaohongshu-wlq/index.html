@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 首页（发现） ：课程作业仿小红书页面
+       作者：王柳晴  学号：24002120127 -->
+  <title>发现 - 小红书</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/wlq-index.css">
+</head>
+<body>
+  <div class="wlq-page">
+
+    <!-- ===== 顶部导航：菜单 / 关注 发现 同城 / 搜索 ===== -->
+    <header class="wlq-home-header">
+      <nav class="wlq-home-nav">
+        <!-- 左侧菜单图标 -->
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
+
+        <!-- 中间三个页签 -->
+        <div class="wlq-city-tabs">
+          <a href="#">关注</a>
+          <a href="#" class="wlq-on">发现</a>
+          <a href="#">同城</a>
+        </div>
+
+        <!-- 右侧搜索图标 -->
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21" stroke-linecap="round"/></svg>
+      </nav>
+
+      <!-- ===== 频道行 ===== -->
+      <div class="wlq-channel-row">
+        <span class="wlq-on">推荐</span>
+        <span>RED</span>
+        <span>直播</span>
+        <span>短剧</span>
+        <span>读书</span>
+        <span>穿搭</span>
+        <span class="wlq-down">▽</span>
+      </div>
+    </header>
+
+    <!-- ===== 瀑布流笔记（左右两列） ===== -->
+    <main class="wlq-waterfall">
+
+      <!-- 左列 -->
+      <div class="wlq-column">
+        <article class="wlq-note-card">
+          <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=blonde%20female%20singer%20performing%20on%20stage%2C%20cinematic%20concert%20photography&image_size=portrait_4_3" alt="笔记封面1">
+          <h3 class="wlq-note-title">驯服ai失败#storm2 #仿妆不仿人 #ai生成</h3>
+          <div class="wlq-note-foot">
+            <span class="wlq-author">
+              <img class="wlq-author-avatar" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cartoon%20cat%20avatar&image_size=square" alt="头像">
+              河南沙拉
+            </span>
+            <span class="wlq-like">
+              <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>
+              83
+            </span>
+          </div>
+        </article>
+
+        <article class="wlq-note-card">
+          <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=hiker%20walking%20beside%20alpine%20lake%20with%20autumn%20mountains%2C%20outdoor%20photography&image_size=portrait_4_3" alt="笔记封面2">
+          <h3 class="wlq-note-title">一小时600米极限爬升</h3>
+          <div class="wlq-note-foot">
+            <span class="wlq-author">
+              <img class="wlq-author-avatar" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20girl%20cartoon%20avatar&image_size=square" alt="头像">
+              杨采钰ORA
+            </span>
+            <span class="wlq-like">
+              <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>
+              2572
+            </span>
+          </div>
+        </article>
+
+        <article class="wlq-note-card">
+          <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=convenience%20store%20shelf%20at%20night%2C%20warm%20yellow%20light&image_size=portrait_4_3" alt="笔记封面3">
+          <h3 class="wlq-note-title">深夜便利店打卡</h3>
+          <div class="wlq-note-foot">
+            <span class="wlq-author">
+              <img class="wlq-author-avatar" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cartoon%20bear%20avatar&image_size=square" alt="头像">
+              三口在拍
+            </span>
+            <span class="wlq-like">
+              <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>
+              555
+            </span>
+          </div>
+        </article>
+      </div>
+
+      <!-- 右列 -->
+      <div class="wlq-column">
+        <article class="wlq-note-card">
+          <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=young%20asian%20woman%20taking%20mirror%20selfie%20with%20decorated%20phone%20case%2C%20cozy%20bedroom&image_size=portrait_4_3" alt="笔记封面4">
+          <h3 class="wlq-note-title">拍东拍西</h3>
+          <div class="wlq-note-foot">
+            <span class="wlq-author">
+              <img class="wlq-author-avatar" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cartoon%20rabbit%20avatar&image_size=square" alt="头像">
+              郭晓婷
+            </span>
+            <span class="wlq-like">
+              <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>
+              5524
+            </span>
+          </div>
+        </article>
+
+        <article class="wlq-note-card">
+          <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=smart%20home%20gadgets%20collage%20with%20robot%20vacuum%20and%20devices%2C%20product%20photography&image_size=portrait_4_3" alt="笔记封面5">
+          <h3 class="wlq-note-title">双11必入清单 📋 年度智能家居黑科技✨</h3>
+          <div class="wlq-note-foot">
+            <span class="wlq-author">
+              <img class="wlq-author-avatar" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cartoon%20panda%20avatar&image_size=square" alt="头像">
+              土司在拍
+            </span>
+            <span class="wlq-like">
+              <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>
+              555
+            </span>
+          </div>
+        </article>
+
+        <!-- 纯文字卡片 -->
+        <article class="wlq-note-card wlq-text-card">
+          <div class="wlq-text-top">
+            <span class="wlq-text-tag">#今日份日落</span><br>
+            把今天的温柔分你一半
+          </div>
+          <div class="wlq-note-foot">
+            <span class="wlq-author">
+              <img class="wlq-author-avatar" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cartoon%20fox%20avatar&image_size=square" alt="头像">
+              wlq王柳晴
+            </span>
+            <span class="wlq-like">
+              <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>
+              1024
+            </span>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <!-- ===== 底部导航（全局组件） ===== -->
+    <nav class="wlq-tabbar">
+      <a class="wlq-tab-item wlq-active" href="index.html">
+        <svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v9h-6v-6h-6v6H3z"/></svg>首页
+      </a>
+      <a class="wlq-tab-item" href="market.html">
+        <svg viewBox="0 0 24 24"><path d="M4 9h16v11H4zM4 9 6 4h12l2 5M9 13h6"/></svg>市集
+      </a>
+      <a class="wlq-publish-btn" href="profile.html">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
+      </a>
+      <a class="wlq-tab-item wlq-dot" href="message.html">
+        <svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg>消息
+      </a>
+      <a class="wlq-tab-item" href="profile.html">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-5 8-5s6.5 1 8 5"/></svg>我
+      </a>
+    </nav>
+  </div>
+</body>
+</html>

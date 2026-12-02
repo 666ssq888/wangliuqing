@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 消息页：课程作业仿小红书页面
+       作者：王柳晴  学号：24002120127 -->
+  <title>消息 - 小红书</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/wlq-message.css">
+</head>
+<body>
+  <div class="wlq-page wlq-msg-page">
+
+    <!-- ===== 顶部标题栏 ===== -->
+    <nav class="wlq-nav">
+      <span class="wlq-nav-title" style="margin:0 auto;">消息</span>
+      <div class="wlq-nav-actions">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8" stroke-linecap="round"/></svg>
+      </div>
+    </nav>
+
+    <!-- ===== 快捷入口 ===== -->
+    <div class="wlq-msg-entries">
+      <a class="wlq-entry-item" href="#">
+        <span class="wlq-entry-icon wlq-entry-like">
+          <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>
+        </span>赞和收藏
+      </a>
+      <a class="wlq-entry-item" href="#">
+        <span class="wlq-entry-icon wlq-entry-fans">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-5 8-5s6.5 1 8 5"/></svg>
+        </span>新增关注
+      </a>
+      <a class="wlq-entry-item" href="#">
+        <span class="wlq-entry-icon wlq-entry-at">
+          <svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg>
+        </span>评论和@
+      </a>
+    </div>
+
+    <!-- ===== 消息列表 ===== -->
+    <main class="wlq-msg-list">
+      <div class="wlq-msg-item">
+        <img class="wlq-msg-avatar" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=blue%20chat%20bubble%20icon%20flat%20design&image_size=square" alt="活动消息头像">
+        <div class="wlq-msg-body">
+          <p class="wlq-msg-name">活动消息</p>
+          <p class="wlq-msg-preview">手指跟上，和薯一起开“装”</p>
+        </div>
+        <div class="wlq-msg-meta">
+          <span class="wlq-msg-time">昨天</span>
+          <span class="wlq-msg-red-dot"></span>
+        </div>
+      </div>
+
+      <div class="wlq-msg-item">
+        <img class="wlq-msg-avatar" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=red%20cartoon%20potato%20mascot%20avatar%20flat%20design&image_size=square" alt="账号小秘薯头像">
+        <div class="wlq-msg-body">
+          <p class="wlq-msg-name">账号小秘薯</p>
+          <p class="wlq-msg-preview">【规则小课堂】导流避坑指南请查收嘿…</p>
+        </div>
+        <div class="wlq-msg-meta">
+          <span class="wlq-msg-time">10-09</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===== 打开通知提示条 ===== -->
+    <div class="wlq-notice-bar">
+      <svg viewBox="0 0 24 24"><path d="M12 4a6 6 0 0 1 6 6v4l2 3H4l2-3v-4a6 6 0 0 1 6-6zM10 19a2 2 0 0 0 4 0"/></svg>
+      打开通知，不再错过互动消息
+      <span class="wlq-notice-open">开启</span>
+      <span class="wlq-notice-close">✕</span>
+    </div>
+
+    <!-- ===== 底部导航 ===== -->
+    <nav class="wlq-tabbar">
+      <a class="wlq-tab-item" href="index.html">
+        <svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v9h-6v-6h-6v6H3z"/></svg>首页
+      </a>
+      <a class="wlq-tab-item" href="market.html">
+        <svg viewBox="0 0 24 24"><path d="M4 9h16v11H4zM4 9 6 4h12l2 5M9 13h6"/></svg>市集
+      </a>
+      <a class="wlq-publish-btn" href="profile.html">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
+      </a>
+      <a class="wlq-tab-item wlq-active wlq-dot" href="message.html">
+        <svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg>消息
+      </a>
+      <a class="wlq-tab-item" href="profile.html">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-5 8-5s6.5 1 8 5"/></svg>我
+      </a>
+    </nav>
+  </div>
+</body>
+</html>

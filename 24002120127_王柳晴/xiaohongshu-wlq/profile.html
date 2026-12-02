@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 我的页：课程作业仿小红书页面
+       作者：王柳晴  学号：24002120127 -->
+  <title>我 - 小红书</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/wlq-profile.css">
+</head>
+<body>
+  <div class="wlq-page">
+
+    <!-- ===== 顶部标题栏 ===== -->
+    <nav class="wlq-nav">
+      <div class="wlq-nav-actions">
+        <svg viewBox="0 0 24 24"><path d="M4 8h10M4 8l3-3M4 8l3 3M20 16H10M20 16l-3-3M20 16l-3 3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <span class="wlq-nav-title">我</span>
+      <div class="wlq-nav-actions">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8" stroke-linecap="round"/></svg>
+      </div>
+    </nav>
+
+    <!-- ===== 个人资料区 ===== -->
+    <section class="wlq-profile-head">
+      <h2 class="wlq-profile-name">王柳晴</h2>
+      <p class="wlq-profile-id">小红书号：24002120127</p>
+      <p class="wlq-profile-bio">前端课堂作业 · 仿小红书页面练习 ✨</p>
+
+      <div class="wlq-profile-stats">
+        <div class="wlq-stat-item"><p class="wlq-stat-num">128</p><p class="wlq-stat-label">关注</p></div>
+        <div class="wlq-stat-item"><p class="wlq-stat-num">356</p><p class="wlq-stat-label">粉丝</p></div>
+        <div class="wlq-stat-item"><p class="wlq-stat-num">1.2万</p><p class="wlq-stat-label">获赞与收藏</p></div>
+      </div>
+
+      <button class="wlq-edit-btn">编辑资料</button>
+    </section>
+
+    <!-- ===== 页签 ===== -->
+    <div class="wlq-profile-tabs">
+      <span class="wlq-on">笔记</span>
+      <span>收藏</span>
+      <span>赞过</span>
+      <span>看过</span>
+    </div>
+
+    <!-- ===== 笔记三宫格 ===== -->
+    <main class="wlq-note-grid">
+      <figure class="wlq-grid-item">
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=street%20snapshot%20of%20girl%20in%20autumn%20outfit&image_size=portrait_4_3" alt="笔记1">
+        <figcaption class="wlq-grid-plays">▷ 2.1万</figcaption>
+      </figure>
+      <figure class="wlq-grid-item">
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cozy%20home%20decor%20living%20room%20warm%20tones&image_size=portrait_4_3" alt="笔记2">
+        <figcaption class="wlq-grid-plays">▷ 8563</figcaption>
+      </figure>
+      <figure class="wlq-grid-item">
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=sunset%20seaside%20landscape%20warm%20light&image_size=portrait_4_3" alt="笔记3">
+        <figcaption class="wlq-grid-plays">▷ 1024</figcaption>
+      </figure>
+    </main>
+
+    <!-- ===== 底部导航 ===== -->
+    <nav class="wlq-tabbar">
+      <a class="wlq-tab-item" href="index.html">
+        <svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v9h-6v-6h-6v6H3z"/></svg>首页
+      </a>
+      <a class="wlq-tab-item" href="market.html">
+        <svg viewBox="0 0 24 24"><path d="M4 9h16v11H4zM4 9 6 4h12l2 5M9 13h6"/></svg>市集
+      </a>
+      <a class="wlq-publish-btn" href="profile.html">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
+      </a>
+      <a class="wlq-tab-item wlq-dot" href="message.html">
+        <svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg>消息
+      </a>
+      <a class="wlq-tab-item wlq-active" href="profile.html">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-5 8-5s6.5 1 8 5"/></svg>我
+      </a>
+    </nav>
+  </div>
+</body>
+</html>
