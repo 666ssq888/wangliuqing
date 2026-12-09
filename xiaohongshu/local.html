@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 同城页：仿小红书完整网站（参考同城页截图）
+       作者：王柳晴(wlq)  学号：24002120127  时间：2026-12-06 -->
+  <title>同城 - 仿小红书</title>
+  <link rel="stylesheet" href="css/wlq-global.css">
+  <link rel="stylesheet" href="css/wlq-feed.css">
+</head>
+<body class="wlq-page">
+
+  <header class="wlq-home-header">
+    <nav class="wlq-home-nav">
+      <svg viewBox="0 0 24 24" id="wlq-menu-btn"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
+      <div class="wlq-city-tabs">
+        <a href="follow.html">关注</a>
+        <a href="index.html">发现</a>
+        <a href="local.html" class="wlq-on">同城</a>
+      </div>
+      <svg viewBox="0 0 24 24" id="wlq-search-toggle"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21" stroke-linecap="round"/></svg>
+    </nav>
+    <div class="wlq-search-drop" id="wlq-search-drop">
+      <input type="search" placeholder="搜索同城内容">
+      <button>搜索</button>
+    </div>
+  </header>
+
+  <!-- 定位提示条（交互：点击开启模拟定位） -->
+  <div class="wlq-loc-bar">
+    <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7zm0 4.5A2.5 2.5 0 1 0 12 11a2.5 2.5 0 0 0 0-4.5z"/></svg>
+    <span id="wlq-loc-text">开启定位权限，发现更多本地好内容</span>
+    <span class="wlq-open" id="wlq-loc-open">开启</span>
+  </div>
+
+  <main class="wlq-waterfall">
+    <div class="wlq-column"></div>
+    <div class="wlq-column"></div>
+  </main>
+
+  <script>window.WLQ_FEED = { tab: '同城', channels: [] };</script>
+  <script src="js/wlq-api.js"></script>
+  <script src="js/wlq-feed.js"></script>
+  <script>
+    document.getElementById('wlq-menu-btn').onclick = wlqOpenDrawer;
+    // 开启定位（本地存储记住选择；JS效果：本地存储）
+    document.getElementById('wlq-loc-open').onclick = function () {
+      wlqStore.set('located', true);
+      document.getElementById('wlq-loc-text').textContent = '当前城市：大连（模拟定位）';
+      this.textContent = '已开启';
+      wlqToast('定位成功：大连');
+    };
+    if (wlqStore.get('located')) {
+      document.getElementById('wlq-loc-text').textContent = '当前城市：大连（模拟定位）';
+      document.getElementById('wlq-loc-open').textContent = '已开启';
+    }
+    wlqRenderTabbar('index');
+    wlqRenderDrawer();
+    wlqRenderBacktop();
+  </script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 发布笔记页：含 LLM「AI 生成笔记文案」功能
+       作者：王柳晴(wlq)  学号：24002120127  时间：2026-12-06 -->
+  <title>发布笔记 - 仿小红书</title>
+  <link rel="stylesheet" href="css/wlq-global.css">
+  <link rel="stylesheet" href="css/wlq-publish.css">
+</head>
+<body class="wlq-page">
+
+  <nav class="wlq-nav">
+    <div class="wlq-nav-actions">
+      <svg viewBox="0 0 24 24" onclick="history.back()"><path d="M15 5l-7 7 7 7" stroke-linecap="round"/></svg>
+    </div>
+    <span class="wlq-nav-title">发布笔记</span>
+    <span class="wlq-publish-submit" id="wlq-pub-submit">发布</span>
+  </nav>
+
+  <!-- 发布表单（JS效果：表单校验） -->
+  <section class="wlq-pub-form">
+    <input id="wlq-pub-title" maxlength="30" placeholder="填写标题（1-30字）✨ 可用 AI 生成">
+    <textarea id="wlq-pub-content" rows="6" placeholder="填写正文，分享你的心得…"></textarea>
+
+    <!-- AI 生成（LLM 真实调用，需登录） -->
+    <div class="wlq-ai-box">
+      <input id="wlq-ai-topic" placeholder="输入主题，如：冬日穿搭 / 独居好物">
+      <button id="wlq-ai-btn">✨ AI 生成文案</button>
+    </div>
+    <p class="wlq-sub-text" id="wlq-ai-tip">调用 LLM 大模型（七牛云）自动生成小红书风格标题与正文</p>
+
+    <div class="wlq-pub-channel">
+      频道：
+      <label><input type="radio" name="channel" value="推荐" checked>推荐</label>
+      <label><input type="radio" name="channel" value="美食">美食</label>
+      <label><input type="radio" name="channel" value="穿搭">穿搭</label>
+      <label><input type="radio" name="channel" value="旅游">旅游</label>
+      <label><input type="radio" name="channel" value="家居">家居</label>
+      <label><input type="radio" name="channel" value="美妆">美妆</label>
+    </div>
+  </section>
+
+  <script src="js/wlq-api.js"></script>
+  <script>
+    /* ---------- AI 生成文案（LLM 真实调用） ---------- */
+    document.getElementById('wlq-ai-btn').onclick = async function () {
+      const topic = document.getElementById('wlq-ai-topic').value.trim();
+      if (!topic) return wlqToast('请先输入主题关键词');
+      this.disabled = true; this.textContent = 'AI 生成中…';
+      const r = await wlqApi('/api/wlq/ai/caption', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ topic })
+      });
+      this.disabled = false; this.textContent = '✨ AI 生成文案';
+      if (r.code !== 0) return wlqToast(r.msg, 2500);
+      const lines = r.data.text.split('\n').filter(Boolean);
+      document.getElementById('wlq-pub-title').value = lines[0].slice(0, 30);
+      document.getElementById('wlq-pub-content').value = lines.slice(1).join('\n').trim();
+      wlqToast('AI 文案已填入，可直接发布');
+    };
+
+    /* ---------- 发布笔记 ---------- */
+    document.getElementById('wlq-pub-submit').onclick = async () => {
+      const title = document.getElementById('wlq-pub-title').value.trim();
+      const content = document.getElementById('wlq-pub-content').value.trim();
+      if (!title) return wlqToast('标题不能为空');
+      const channel = document.querySelector('input[name="channel"]:checked').value;
+      const r = await wlqApi('/api/wlq/notes', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title, content, channel })
+      });
+      if (r.code !== 0) return wlqToast(r.msg === '请先登录后再发布' ? '请先登录' : r.msg, 2000) ||
+        (r.code === 401 && setTimeout(() => location.href = 'login.html', 1200));
+      wlqToast('发布成功！1.2秒后返回首页');
+      setTimeout(() => location.href = 'index.html', 1200);
+    };
+  </script>
+</body>
+</html>

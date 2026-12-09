@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 我的页（个人详细资料）：仿小红书完整网站（参考截图4）
+       作者：王柳晴(wlq)  学号：24002120127  时间：2026-12-06 -->
+  <title>我 - 仿小红书</title>
+  <link rel="stylesheet" href="css/wlq-global.css">
+  <link rel="stylesheet" href="css/wlq-feed.css">
+  <link rel="stylesheet" href="css/wlq-profile.css">
+</head>
+<body class="wlq-page">
+
+  <!-- ===== 页头 ===== -->
+  <nav class="wlq-nav">
+    <div class="wlq-nav-actions">
+      <svg viewBox="0 0 24 24" id="wlq-menu-btn"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
+    </div>
+    <span class="wlq-nav-title">我</span>
+    <div class="wlq-nav-actions">
+      <svg viewBox="0 0 24 24" onclick="wlqToast('分享主页')"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v13M7 8l5-5 5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 24 24" onclick="wlqToast('设置')"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8" stroke-linecap="round"/></svg>
+    </div>
+  </nav>
+
+  <!-- ===== 主体：资料区（接口数据驱动） ===== -->
+  <section class="wlq-profile-head" id="wlq-profile"></section>
+
+  <!-- 页签（tab选项卡） -->
+  <div class="wlq-profile-tabs">
+    <span class="wlq-on">笔记</span><span>选品</span><span>收藏</span><span>赞过</span>
+  </div>
+
+  <!-- 笔记双列瀑布流（与小红书一致） -->
+  <main class="wlq-waterfall" id="wlq-my-notes">
+    <div class="wlq-column"></div>
+    <div class="wlq-column"></div>
+  </main>
+
+  <!-- 里程碑弹窗（animation 动画） -->
+  <div class="wlq-milestone" id="wlq-milestone" hidden>
+    <span class="wlq-milestone-close" onclick="document.getElementById('wlq-milestone').hidden=true">✕</span>
+    <p class="wlq-milestone-title">恭喜🎉单篇笔记获得600个赞和收藏啦</p>
+    <p class="wlq-milestone-sub">发笔记感谢一下大家的喜爱❤️</p>
+    <img class="wlq-milestone-img" src="assets/img/g-plate.jpg" alt="里程碑">
+    <button class="wlq-milestone-btn" onclick="location.href='publish.html'">去发布</button>
+  </div>
+
+  <script src="js/wlq-api.js"></script>
+  <script src="js/wlq-profile.js"></script>
+  <script>
+    wlqRenderTabbar('profile');
+    // 左上角三条横杠：左拉抽屉（默认隐藏，点按或左缘右滑呼出）
+    wlqRenderDrawer();
+    document.getElementById('wlq-menu-btn').onclick = wlqOpenDrawer;
+    wlqRenderBacktop();
+
+    // 左拉手势：从屏幕左边缘向右滑打开抽屉，向左滑收起
+    let wlqSwipeX = null;
+    document.addEventListener('touchstart', e => { wlqSwipeX = e.touches[0].clientX; }, { passive: true });
+    document.addEventListener('touchend', e => {
+      if (wlqSwipeX === null) return;
+      const dx = e.changedTouches[0].clientX - wlqSwipeX;
+      if (wlqSwipeX < 50 && dx > 60) wlqOpenDrawer();      // 左缘向右滑 → 展开
+      else if (dx < -60 && document.body.classList.contains('wlq-drawer-open')) wlqCloseDrawer(); // 向左滑 → 收起
+      wlqSwipeX = null;
+    }, { passive: true });
+  </script>
+</body>
+</html>

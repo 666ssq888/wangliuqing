@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 注册页：仿小红书完整网站（scrypt加密+图形验证码）
+       作者：王柳晴(wlq)  学号：24002120127  时间：2026-12-06 -->
+  <title>注册 - 仿小红书</title>
+  <link rel="stylesheet" href="css/wlq-global.css">
+  <link rel="stylesheet" href="css/wlq-auth.css">
+</head>
+<body class="wlq-auth-page">
+
+  <div class="wlq-auth-card">
+    <h2>注册</h2>
+    <p class="wlq-sub-text">注册即创建你的仿小红书账号</p>
+
+    <!-- 注册表单（JS效果：表单校验 + 图形验证码） -->
+    <form id="wlq-register-form" novalidate>
+      <label>
+        <span>用户名</span>
+        <input name="username" type="text" placeholder="3-20位字母数字下划线">
+        <em class="wlq-err"></em>
+      </label>
+      <label>
+        <span>昵称</span>
+        <input name="nickname" type="text" placeholder="不超过12个字">
+        <em class="wlq-err"></em>
+      </label>
+      <label>
+        <span>密码</span>
+        <input name="password" type="password" placeholder="至少6位">
+        <em class="wlq-err"></em>
+      </label>
+      <label>
+        <span>确认密码</span>
+        <input name="password2" type="password" placeholder="再次输入密码">
+        <em class="wlq-err"></em>
+      </label>
+      <label>
+        <span>验证码</span>
+        <div class="wlq-captcha-row">
+          <input name="captchaText" type="text" placeholder="请输入图中字符">
+          <img id="wlq-captcha-img" title="点击刷新" alt="图形验证码">
+        </div>
+        <em class="wlq-err"></em>
+      </label>
+      <button type="submit" class="wlq-auth-btn">注册</button>
+    </form>
+
+    <p class="wlq-auth-switch">已有账号？<a href="login.html">去登录</a></p>
+  </div>
+
+  <script src="js/wlq-api.js"></script>
+  <script src="js/wlq-auth.js"></script>
+</body>
+</html>

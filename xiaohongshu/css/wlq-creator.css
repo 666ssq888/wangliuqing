@@ -1,0 +1,33 @@
+/* =========================================================
+   创作者中心样式 wlq-creator.css
+   作者：王柳晴(wlq)  学号：24002120127  时间：2026-12-06
+   ========================================================= */
+
+.wlq-creator-overview {
+  background: var(--wlq-card); border-radius: 14px;
+  margin: 14px; padding: 16px;
+  animation: wlqCardIn .4s ease;
+}
+@keyframes wlqCardIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+.wlq-creator-stats { display: flex; text-align: center; margin-bottom: 12px; }
+.wlq-creator-stats div { flex: 1; }
+.wlq-creator-stats b { font-size: 20px; display: block; }
+.wlq-creator-stats span { font-size: 12px; color: var(--wlq-sub); }
+
+/* 宽度自适应容器 */
+.wlq-creator-overview canvas { width: 100%; }
+
+.wlq-creator-card {
+  background: var(--wlq-card); border-radius: 14px;
+  margin: 0 14px; padding: 6px 16px;
+}
+.wlq-creator-row {
+  display: flex; align-items: center; gap: 6px;
+  padding: 14px 0; font-size: 15px;
+  border-bottom: 1px solid var(--wlq-line);
+  transition: opacity .2s; cursor: pointer;
+}
+.wlq-creator-row:last-child { border-bottom: none; }
+.wlq-creator-row:active { opacity: .6; }
+.wlq-arrow { margin-left: auto; color: var(--wlq-sub); }

@@ -1,0 +1,131 @@
+/* =========================================================
+   全局样式 wlq-global.css（所有页面共用）
+   作者：王柳晴(wlq)  学号：24002120127  时间：2026-12-06
+   说明：全局CSS设计，变量统一定义在 :root；全部资源本地化，
+         字体使用系统字体栈（无CDN）
+   ========================================================= */
+:root {
+  --wlq-bg: #0c0c0c;
+  --wlq-card: #1c1c1c;
+  --wlq-card2: #232323;
+  --wlq-text: #f5f5f5;
+  --wlq-sub: #8c8c8c;
+  --wlq-red: #ff2442;
+  --wlq-blue: #4d9bef;
+  --wlq-line: #2b2b2b;
+  --wlq-header-h: 48px;
+  --wlq-tabbar-h: 56px;
+  --wlq-font: -apple-system, "PingFang SC", "Microsoft YaHei", "SimHei", sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+ul, li { list-style: none; }
+a { color: inherit; text-decoration: none; }
+img { display: block; }
+button, input, textarea, select { font-family: inherit; border: none; outline: none; background: none; color: inherit; }
+button { cursor: pointer; }
+
+body {
+  font-family: var(--wlq-font);
+  background: var(--wlq-bg);
+  color: var(--wlq-text);
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+}
+.wlq-page { padding-bottom: calc(var(--wlq-tabbar-h) + 10px); }
+
+/* ============ 底部导航栏（每页页脚） ============ */
+.wlq-tabbar {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 480px; height: var(--wlq-tabbar-h);
+  background: #000; display: flex; align-items: center; justify-content: space-around;
+  border-top: 1px solid #161616; z-index: 100;
+}
+.wlq-tab-item {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  font-size: 10px; color: #fff; position: relative; padding: 4px 0;
+  transition: opacity .2s;                 /* transition 动画①：按压反馈 */
+}
+.wlq-tab-item:active { opacity: .6; transform: scale(.94); }
+.wlq-tab-item svg { width: 22px; height: 22px; stroke: #fff; fill: none; stroke-width: 1.6; }
+.wlq-tab-item.wlq-active { font-weight: 700; }
+.wlq-tab-item.wlq-active svg { stroke-width: 2.2; }
+.wlq-dot::after {          /* 消息红点（animation 动画②：闪烁） */
+  content: ""; position: absolute; top: 2px; right: -4px;
+  width: 7px; height: 7px; border-radius: 50%; background: var(--wlq-red);
+  animation: wlqBlink 1.2s ease-in-out infinite;
+}
+@keyframes wlqBlink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+
+/* 中间红色发布按钮 */
+.wlq-publish-btn {
+  width: 48px; height: 35px; background: var(--wlq-red); border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform .2s;              /* transition 动画② */
+}
+.wlq-publish-btn:active { transform: scale(.92); }
+.wlq-publish-btn svg { width: 20px; height: 20px; stroke: #fff; stroke-width: 2.4; fill: none; }
+
+/* ============ 通用顶部标题栏 ============ */
+.wlq-nav {
+  position: sticky; top: 0; z-index: 90; height: var(--wlq-header-h);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 16px; background: rgba(12,12,12,.94); backdrop-filter: blur(8px);
+}
+.wlq-nav-title { font-size: 17px; font-weight: 600; }
+.wlq-nav-actions { display: flex; align-items: center; gap: 20px; }
+.wlq-nav-actions svg { width: 22px; height: 22px; stroke: #fff; fill: none; stroke-width: 1.8; cursor: pointer; }
+
+/* ============ 左拉抽屉（创作者中心等，参考图3） ============ */
+.wlq-mask {
+  position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 110;
+  opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s;
+}
+.wlq-drawer {
+  position: fixed; top: 0; bottom: 0;
+  left: calc(50% - 240px);              /* 页面左边缘（480px 版心） */
+  width: 78%; max-width: 380px; background: #161616; z-index: 111;
+  padding: 20px 14px; overflow-y: auto;
+  transform: translateX(-110%);         /* 隐藏：滑出版心左侧 */
+  visibility: hidden;                   /* 宽屏下彻底隐藏（平移可能不足以滑出屏幕） */
+  transition: transform .3s ease, visibility .3s;  /* transition 动画③：抽屉滑入 */
+}
+body.wlq-drawer-open .wlq-mask { opacity: 1; visibility: visible; }
+body.wlq-drawer-open .wlq-drawer { transform: translateX(0); visibility: visible; }
+.wlq-drawer-card { background: #1f1f1f; border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+.wlq-drawer-row { display: flex; align-items: center; gap: 12px; padding: 12px 4px; font-size: 15px; }
+.wlq-drawer-row svg { width: 22px; height: 22px; stroke: #ddd; fill: none; stroke-width: 1.6; }
+.wlq-drawer-row .wlq-arrow { margin-left: auto; color: var(--wlq-sub); }
+.wlq-drawer-row .wlq-red-point { width: 8px; height: 8px; background: var(--wlq-red); border-radius: 50%; margin-left: auto; }
+.wlq-drawer-stats { display: flex; text-align: center; margin: 14px 0 18px; }
+.wlq-drawer-stats div { flex: 1; }
+.wlq-drawer-stats b { font-size: 20px; display: block; }
+.wlq-drawer-stats span { font-size: 12px; color: var(--wlq-sub); }
+.wlq-drawer-tools { display: flex; justify-content: space-around; margin-top: 10px; }
+.wlq-drawer-tools div { text-align: center; font-size: 11px; color: var(--wlq-sub); }
+.wlq-drawer-tools svg { width: 26px; height: 26px; stroke: #ccc; fill: none; stroke-width: 1.6; margin-bottom: 6px; }
+
+/* ============ 通用小组件 ============ */
+.wlq-sub-text { color: var(--wlq-sub); font-size: 12px; }
+.wlq-toast {                 /* 全局提示（animation 动画④：弹出） */
+  position: fixed; top: 45%; left: 50%; transform: translateX(-50%);
+  background: rgba(40,40,40,.96); color: #fff; font-size: 14px;
+  padding: 12px 22px; border-radius: 10px; z-index: 999;
+  animation: wlqPop .25s ease;
+}
+@keyframes wlqPop { from { opacity: 0; transform: translateX(-50%) scale(.85); } to { opacity: 1; transform: translateX(-50%) scale(1); } }
+
+/* 骨架屏（加载中占位） */
+.wlq-skeleton { background: linear-gradient(90deg,#1c1c1c 25%,#242424 50%,#1c1c1c 75%); background-size: 200% 100%; animation: wlqShimmer 1.1s infinite; border-radius: 10px; }
+@keyframes wlqShimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+/* 返回顶部按钮（滚动监听显示） */
+.wlq-backtop {
+  position: fixed; right: 12px; bottom: calc(var(--wlq-tabbar-h) + 16px);
+  width: 38px; height: 38px; border-radius: 50%; background: rgba(50,50,50,.9);
+  display: none; align-items: center; justify-content: center; z-index: 99;
+  transition: transform .2s;
+}
+.wlq-backtop svg { width: 18px; height: 18px; stroke: #fff; fill: none; stroke-width: 2; }
+.wlq-backtop:active { transform: scale(.9); }

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 消息页：仿小红书完整网站
+       作者：王柳晴(wlq)  学号：24002120127  时间：2026-12-06 -->
+  <title>消息 - 仿小红书</title>
+  <link rel="stylesheet" href="css/wlq-global.css">
+  <link rel="stylesheet" href="css/wlq-message.css">
+</head>
+<body class="wlq-page">
+
+  <!-- ===== 页头 ===== -->
+  <nav class="wlq-nav">
+    <span class="wlq-nav-title" style="margin:0 auto;">消息</span>
+    <div class="wlq-nav-actions">
+      <svg viewBox="0 0 24 24" onclick="wlqToast('搜索消息')"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 24 24" onclick="wlqToast('创建新聊天')"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8" stroke-linecap="round"/></svg>
+    </div>
+  </nav>
+
+  <!-- ===== 主体 ===== -->
+  <section class="wlq-msg-entries">
+    <a class="wlq-entry-item" onclick="wlqToast('赞和收藏：暂无新消息')">
+      <span class="wlq-entry-icon wlq-entry-like">
+        <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>
+      </span>赞和收藏
+    </a>
+    <a class="wlq-entry-item" onclick="wlqToast('新增关注：暂无新消息')">
+      <span class="wlq-entry-icon wlq-entry-fans">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-5 8-5s6.5 1 8 5"/></svg>
+      </span>新增关注
+    </a>
+    <a class="wlq-entry-item" onclick="wlqToast('评论和@：暂无新消息')">
+      <span class="wlq-entry-icon wlq-entry-at">
+        <svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg>
+      </span>评论和@
+    </a>
+  </section>
+
+  <main class="wlq-msg-list" id="wlq-msg-list"></main>
+
+  <!-- 通知提示条 -->
+  <div class="wlq-notice-bar">
+    <svg viewBox="0 0 24 24"><path d="M12 4a6 6 0 0 1 6 6v4l2 3H4l2-3v-4a6 6 0 0 1 6-6zM10 19a2 2 0 0 0 4 0"/></svg>
+    打开通知，不再错过互动消息
+    <span class="wlq-notice-open" onclick="wlqToast('已开启通知')">开启</span>
+    <span class="wlq-notice-close" onclick="this.parentElement.remove()">✕</span>
+  </div>
+
+  <script src="js/wlq-api.js"></script>
+  <script src="js/wlq-message.js"></script>
+  <script>
+    wlqRenderTabbar('message');
+    wlqRenderBacktop();
+  </script>
+</body>
+</html>

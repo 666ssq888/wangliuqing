@@ -1,0 +1,101 @@
+/* =========================================================
+   瀑布流页样式 wlq-feed.css（首页/发现/关注/同城 四页共用）
+   作者：王柳晴(wlq)  学号：24002120127  时间：2026-12-06
+   ========================================================= */
+
+/* ---------- 顶部：菜单 + 关注/发现/同城 + 搜索 ---------- */
+.wlq-home-header {
+  position: sticky; top: 0; z-index: 90;
+  background: rgba(12,12,12,.95); backdrop-filter: blur(8px);
+}
+.wlq-home-nav {
+  height: var(--wlq-header-h);
+  display: flex; align-items: center; justify-content: space-between; padding: 0 16px;
+}
+.wlq-home-nav > svg { width: 24px; height: 24px; stroke: #fff; fill: none; stroke-width: 1.8; cursor: pointer; }
+
+.wlq-city-tabs { display: flex; gap: 26px; font-size: 17px; color: var(--wlq-sub); }
+.wlq-city-tabs a { position: relative; padding: 4px 0; transition: color .2s; }
+.wlq-city-tabs a.wlq-on { color: #fff; font-weight: 700; }
+.wlq-city-tabs a.wlq-on::after {     /* 选中项红色下划线 */
+  content: ""; position: absolute; left: 50%; transform: translateX(-50%);
+  bottom: -4px; width: 20px; height: 3px; border-radius: 2px; background: var(--wlq-red);
+}
+
+/* ---------- 频道行（tab 选项卡：JS交互） ---------- */
+.wlq-channel-row {
+  display: flex; align-items: center; gap: 18px;
+  padding: 10px 16px 2px; font-size: 14px; color: var(--wlq-sub);
+  white-space: nowrap; overflow-x: auto; scrollbar-width: none;
+}
+.wlq-channel-row::-webkit-scrollbar { display: none; }
+.wlq-channel-row span { cursor: pointer; transition: color .2s; }
+.wlq-channel-row .wlq-on { color: #fff; font-weight: 700; font-size: 16px; }
+.wlq-channel-row .wlq-red-text { color: var(--wlq-red); font-weight: 700; }
+
+/* ---------- 同城定位提示条 ---------- */
+.wlq-loc-bar {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 16px; font-size: 13px;
+}
+.wlq-loc-bar svg { width: 16px; height: 16px; fill: var(--wlq-green, #34c77b); }
+.wlq-loc-bar .wlq-open { color: var(--wlq-blue); margin-left: auto; font-weight: 600; }
+
+/* ---------- 搜索框（首页下拉搜索） ---------- */
+.wlq-search-drop {
+  display: none; padding: 10px 14px;
+  border-bottom: 1px solid var(--wlq-line);
+}
+.wlq-search-drop.wlq-show { display: flex; gap: 8px; }
+.wlq-search-drop input {
+  flex: 1; height: 36px; background: var(--wlq-card2); border-radius: 18px;
+  padding: 0 14px; font-size: 13px;
+}
+.wlq-search-drop button { color: #fff; font-size: 14px; font-weight: 600; }
+
+/* ---------- 瀑布流双列 ---------- */
+.wlq-waterfall { display: flex; gap: 8px; padding: 10px 10px 0; }
+.wlq-column { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+
+.wlq-note-card {
+  background: var(--wlq-card); border-radius: 10px; overflow: hidden;
+  transition: transform .18s, background .18s;      /* transition 动画 */
+  animation: wlqCardIn .4s ease backwards;          /* animation 动画：卡片入场 */
+}
+.wlq-note-card:active { transform: scale(.97); background: #242424; }
+@keyframes wlqCardIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+.wlq-note-cover { position: relative; }
+.wlq-note-cover img { width: 100%; }
+.wlq-note-cover .wlq-play {
+  position: absolute; right: 8px; top: 8px; width: 18px; height: 18px;
+  background: rgba(0,0,0,.4); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+.wlq-note-cover .wlq-play::after {
+  content: ""; border-style: solid; border-width: 4px 0 4px 7px;
+  border-color: transparent transparent transparent #fff; margin-left: 2px;
+}
+
+.wlq-note-title {
+  font-size: 13px; line-height: 1.45; padding: 8px 10px 4px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.wlq-note-foot { display: flex; align-items: center; justify-content: space-between; padding: 6px 10px 10px; }
+.wlq-author { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--wlq-sub); }
+.wlq-author img { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; }
+
+/* 点赞按钮（点击爱心缩放动画） */
+.wlq-like { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--wlq-sub); }
+.wlq-like svg { width: 15px; height: 15px; stroke: var(--wlq-sub); fill: none; stroke-width: 1.6; transition: transform .15s; }
+.wlq-like.wlq-liked svg { fill: var(--wlq-red); stroke: var(--wlq-red); animation: wlqHeart .35s ease; }
+.wlq-like.wlq-liked { color: #fff; }
+@keyframes wlqHeart { 0% { transform: scale(1); } 50% { transform: scale(1.4); } 100% { transform: scale(1); } }
+
+/* 关注页：作者头部条 */
+.wlq-follow-head { display: flex; align-items: center; gap: 10px; padding: 14px 16px 4px; }
+.wlq-follow-head img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+.wlq-follow-head span { font-size: 15px; font-weight: 600; }
+
+/* 无更多/加载提示 */
+.wlq-feed-end { text-align: center; color: var(--wlq-sub); font-size: 12px; padding: 16px 0 8px; }

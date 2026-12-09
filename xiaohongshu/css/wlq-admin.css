@@ -1,0 +1,123 @@
+/* =========================================================
+   后台管理样式 wlq-admin.css
+   作者：王柳晴(wlq)  学号：24002120127  时间：2026-12-06
+   ========================================================= */
+
+body { max-width: 900px; background: #101010; }
+
+/* 登录框 */
+.wlq-admin-login {
+  position: fixed; inset: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: center;
+  background: #101010;
+}
+.wlq-admin-login[hidden] { display: none; }
+.wlq-admin-login-card {
+  width: 90%; max-width: 340px; background: #1c1c1c;
+  border-radius: 14px; padding: 26px 22px;
+  animation: wlqModalIn .4s ease;
+}
+.wlq-admin-login-card h2 { margin-bottom: 6px; }
+.wlq-admin-login-card > p { margin-bottom: 16px; }
+.wlq-admin-login-card input {
+  width: 100%; height: 40px; background: #262626; border-radius: 8px;
+  padding: 0 12px; margin-bottom: 12px; font-size: 13px;
+}
+.wlq-admin-btn {
+  width: 100%; height: 42px; background: #ff2442; color: #fff;
+  border-radius: 21px; font-size: 14px; font-weight: 600;
+}
+
+/* 头部 */
+.wlq-admin-head { display: flex; align-items: baseline; gap: 12px; padding: 18px 16px 6px; }
+.wlq-admin-head h2 { font-size: 18px; }
+.wlq-admin-logout {
+  margin-left: auto; font-size: 12px; color: #ff2442;
+  border: 1px solid #ff2442; border-radius: 14px; padding: 4px 12px;
+}
+
+/* 仪表盘 */
+.wlq-dash-cards { display: flex; gap: 10px; padding: 10px 16px; }
+.wlq-dash-cards div {
+  flex: 1; background: #1c1c1c; border-radius: 12px;
+  padding: 14px 6px; text-align: center;
+  animation: wlqModalIn .4s ease backwards;
+}
+.wlq-dash-cards b { font-size: 20px; display: block; }
+.wlq-dash-cards span { font-size: 11px; color: #8c8c8c; }
+.wlq-dash-charts { display: flex; gap: 10px; padding: 4px 16px 12px; }
+.wlq-dash-chart {
+  flex: 1; background: #1c1c1c; border-radius: 12px; padding: 10px;
+}
+.wlq-dash-chart h4 { font-size: 12px; color: #8c8c8c; margin-bottom: 6px; }
+.wlq-dash-chart canvas { width: 100%; }
+
+/* 实体 tab */
+.wlq-admin-tabs { display: flex; gap: 4px; padding: 0 16px; border-bottom: 1px solid #2b2b2b; }
+.wlq-admin-tabs span {
+  padding: 10px 16px; font-size: 14px; color: #8c8c8c;
+  cursor: pointer; position: relative; transition: color .2s;
+}
+.wlq-admin-tabs span.wlq-on { color: #fff; font-weight: 700; }
+.wlq-admin-tabs span.wlq-on::after {
+  content: ""; position: absolute; left: 50%; transform: translateX(-50%);
+  bottom: 0; width: 20px; height: 3px; background: #ff2442; border-radius: 2px;
+}
+
+/* 工具行 */
+.wlq-admin-tools { display: flex; gap: 8px; padding: 12px 16px; }
+.wlq-admin-tools input {
+  flex: 1; height: 34px; background: #1c1c1c; border-radius: 17px;
+  padding: 0 14px; font-size: 13px;
+}
+.wlq-admin-tools button {
+  height: 34px; padding: 0 14px; border-radius: 17px;
+  background: #262626; color: #fff; font-size: 13px;
+  transition: transform .15s;
+}
+.wlq-admin-tools button:active { transform: scale(.94); }
+.wlq-admin-tools button#add { background: #ff2442; }
+
+/* 数据表格 */
+.wlq-admin-table { width: calc(100% - 32px); margin: 0 16px; border-collapse: collapse; font-size: 12px; }
+.wlq-admin-table th, .wlq-admin-table td {
+  padding: 9px 8px; text-align: left; border-bottom: 1px solid #232323;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 120px;
+}
+.wlq-admin-table th { color: #8c8c8c; font-weight: 500; }
+.wlq-admin-table td button {
+  font-size: 11px; padding: 3px 9px; border-radius: 5px; margin-right: 4px;
+}
+.wlq-admin-table .op-edit { background: #26344a; color: #7db1ff; }
+.wlq-admin-table .op-del { background: #3a1a22; color: #ff5c72; }
+
+/* 分页 */
+.wlq-admin-page { display: flex; align-items: center; gap: 10px; padding: 14px 16px; font-size: 12px; color: #8c8c8c; }
+.wlq-admin-page button { padding: 4px 12px; background: #1c1c1c; color: #fff; border-radius: 6px; font-size: 13px; }
+.wlq-admin-page button:disabled { opacity: .35; }
+
+/* 弹窗 */
+.wlq-modal {
+  position: fixed; inset: 0; z-index: 60;
+  background: rgba(0,0,0,.7);
+  display: flex; align-items: center; justify-content: center;
+}
+.wlq-modal[hidden] { display: none; }
+.wlq-modal-card {
+  width: 88%; max-width: 420px; max-height: 80vh; overflow-y: auto;
+  background: #1c1c1c; border-radius: 14px; padding: 18px;
+  animation: wlqModalIn .3s ease;
+}
+.wlq-modal-card h4 { margin-bottom: 12px; font-size: 15px; }
+.wlq-modal-card label { display: block; font-size: 12px; color: #8c8c8c; margin-bottom: 10px; }
+.wlq-modal-card input {
+  width: 100%; height: 36px; margin-top: 4px;
+  background: #262626; border-radius: 8px; padding: 0 10px; font-size: 13px;
+}
+.wlq-modal-btns { display: flex; gap: 10px; margin-top: 6px; }
+.wlq-modal-btns button {
+  flex: 1; height: 38px; border-radius: 19px; font-size: 14px; background: #262626;
+}
+.wlq-modal-btns .wlq-modal-save { background: #ff2442; color: #fff; font-weight: 600; }
+
+@keyframes wlqModalIn { from { opacity: 0; transform: translateY(16px) scale(.97); } to { opacity: 1; transform: none; } }
