@@ -1,0 +1,35 @@
+/* =========================================================
+   发布页样式 wlq-publish.css
+   作者：王柳晴(wlq)  学号：24002120127  时间：2026-12-06
+   ========================================================= */
+
+.wlq-publish-submit { color: var(--wlq-red); font-weight: 700; font-size: 15px; cursor: pointer; }
+
+.wlq-pub-form { padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
+.wlq-pub-form input[maxlength="30"] {
+  font-size: 17px; font-weight: 600; padding: 12px 4px;
+  border-bottom: 1px solid var(--wlq-line);
+}
+.wlq-pub-form textarea {
+  background: var(--wlq-card); border-radius: 10px;
+  padding: 12px; font-size: 14px; line-height: 1.6; resize: vertical;
+}
+
+/* AI 生成框 */
+.wlq-ai-box { display: flex; gap: 8px; }
+.wlq-ai-box input {
+  flex: 1; height: 40px; background: var(--wlq-card2);
+  border-radius: 20px; padding: 0 14px; font-size: 13px;
+}
+.wlq-ai-box button {
+  background: linear-gradient(135deg, #7b5cff, #ff2442);
+  color: #fff; font-size: 13px; font-weight: 600; border-radius: 20px; padding: 0 14px;
+  transition: transform .2s, opacity .2s;
+}
+.wlq-ai-box button:active { transform: scale(.94); }
+.wlq-ai-box button:disabled { opacity: .5; }
+
+/* 频道选择 */
+.wlq-pub-channel { font-size: 13px; color: var(--wlq-sub); display: flex; flex-wrap: wrap; gap: 8px; }
+.wlq-pub-channel label { cursor: pointer; }
+.wlq-pub-channel input { accent-color: var(--wlq-red); }

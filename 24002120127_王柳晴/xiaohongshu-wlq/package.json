@@ -1,0 +1,14 @@
+{
+  "name": "wlq-xiaohongshu-project",
+  "version": "1.0.0",
+  "description": "仿小红书完整网站 - 王柳晴(wlq) 24002120127 高级网页设计课程作业",
+  "main": "server/wlq-server.js",
+  "scripts": {
+    "start": "node server/wlq-server.js"
+  },
+  "dependencies": {
+    "express": "^4.22.3"
+  },
+  "author": "wlq 王柳晴 24002120127",
+  "license": "MIT"
+}

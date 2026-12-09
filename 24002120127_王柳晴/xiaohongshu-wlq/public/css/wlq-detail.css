@@ -1,0 +1,69 @@
+/* =========================================================
+   笔记详情页样式 wlq-detail.css
+   作者：王柳晴(wlq)  学号：24002120127  时间：2026-12-06
+   ========================================================= */
+
+/* 轮播图（overflow 滑动 + transform 过渡 = transition 动画） */
+.wlq-carousel { position: relative; overflow: hidden; }
+.wlq-carousel-track {
+  display: flex; transition: transform .35s ease;
+}
+.wlq-carousel-track img { width: 100%; flex-shrink: 0; aspect-ratio: 4/3; object-fit: cover; }
+.wlq-carousel-dots {
+  position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 6px;
+}
+.wlq-carousel-dots i {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: rgba(255,255,255,.4); transition: background .2s, width .2s;
+}
+.wlq-carousel-dots i.wlq-on { background: #fff; width: 14px; border-radius: 3px; }
+
+/* 笔记主体 */
+.wlq-detail-body { padding: 14px 16px 4px; }
+.wlq-detail-body h2 { font-size: 18px; line-height: 1.45; margin-bottom: 10px; }
+.wlq-detail-body p { font-size: 14px; line-height: 1.7; margin-bottom: 10px; }
+.wlq-detail-author {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 0; border-bottom: 1px solid var(--wlq-line);
+}
+.wlq-detail-author img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+.wlq-detail-author button {
+  margin-left: auto; color: var(--wlq-red); font-weight: 600;
+  border: 1px solid var(--wlq-red); border-radius: 16px; padding: 4px 14px;
+  transition: transform .2s;
+}
+.wlq-detail-author button:active { transform: scale(.92); }
+
+/* 评论区 */
+.wlq-comments { padding: 14px 16px 80px; }
+.wlq-comments h4 { font-size: 13px; color: var(--wlq-sub); margin-bottom: 12px; }
+.wlq-cmt-item { display: flex; gap: 10px; padding: 8px 0; animation: wlqCardIn .3s ease; }
+.wlq-cmt-item img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
+.wlq-cmt-item b { font-size: 12px; color: var(--wlq-sub); }
+.wlq-cmt-item p { font-size: 14px; line-height: 1.5; }
+@keyframes wlqCardIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.wlq-cmt-input {
+  display: flex; gap: 8px; margin-top: 12px;
+}
+.wlq-cmt-input input {
+  flex: 1; height: 38px; background: var(--wlq-card2); border-radius: 19px;
+  padding: 0 14px; font-size: 13px;
+}
+.wlq-cmt-input button {
+  color: #fff; background: var(--wlq-red); border-radius: 19px; padding: 0 16px;
+  transition: transform .2s;
+}
+.wlq-cmt-input button:active { transform: scale(.92); }
+
+/* 底部操作栏 */
+.wlq-detail-bar {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 480px; height: 52px; background: #000;
+  display: flex; align-items: center; justify-content: space-around;
+  border-top: 1px solid #161616; z-index: 100;
+}
+.wlq-bar-btn { font-size: 13px; color: #ddd; transition: transform .15s, color .15s; }
+.wlq-bar-btn:active { transform: scale(.9); }
+.wlq-bar-btn.wlq-on { color: var(--wlq-red); }

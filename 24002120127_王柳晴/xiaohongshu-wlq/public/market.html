@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 市集页：仿小红书完整网站（参考市集页截图：搜索栏+图标入口+商品流）
+       作者：王柳晴(wlq)  学号：24002120127  时间：2026-12-06 -->
+  <title>市集 - 仿小红书</title>
+  <link rel="stylesheet" href="css/wlq-global.css">
+  <link rel="stylesheet" href="css/wlq-market.css">
+</head>
+<body class="wlq-page">
+
+  <!-- ===== 页头：搜索栏 ===== -->
+  <header class="wlq-search-bar">
+    <div class="wlq-search-input">
+      <input id="wlq-mk-kw" type="search" placeholder="免烤快干指甲油">
+      <svg viewBox="0 0 24 24"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3"/></svg>
+    </div>
+    <span class="wlq-search-btn" id="wlq-mk-search">搜索</span>
+  </header>
+
+  <!-- 商品频道行（tab选项卡） -->
+  <div class="wlq-goods-channel" id="wlq-mk-channel">
+    <span class="wlq-on">推荐</span><span>穿搭</span><span>运动</span>
+    <span>食饮</span><span>生鲜</span><span>潮玩</span><span>家居</span>
+  </div>
+
+  <!-- ===== 主体：图标入口（接口数据驱动） ===== -->
+  <section class="wlq-entry-grid" id="wlq-mk-entries"></section>
+
+  <!-- ===== 主体：商品瀑布流 ===== -->
+  <main class="wlq-goods-flow">
+    <div class="wlq-goods-col"></div>
+    <div class="wlq-goods-col"></div>
+  </main>
+  <p class="wlq-feed-end" id="wlq-mk-end" style="display:none">— 没有更多商品啦 —</p>
+
+  <script src="js/wlq-api.js"></script>
+  <script>
+    /* ---------- 市集页逻辑（JS效果：tab选项卡+搜索过滤+轮播式横向滑动） ---------- */
+    const wlqMarket = {
+      channel: '推荐', kw: '',
+      async loadEntries() {
+        const r = await wlqApi('/api/wlq/entries');
+        if (r.code !== 0) return;
+        document.getElementById('wlq-mk-entries').innerHTML = r.data.map(e =>
+          `<figure class="wlq-entry" onclick="wlqToast('${e.name}')">
+             <img src="${e.icon}" alt="${e.icon}" loading="lazy"><figcaption>${e.name}</figcaption>
+           </figure>`).join('');
+      },
+      async load(reset = false) {
+        const cols = [...document.querySelectorAll('.wlq-goods-col')];
+        if (reset) { cols.forEach(c => c.innerHTML = ''); document.getElementById('wlq-mk-end').style.display = 'none'; }
+        const params = new URLSearchParams({ channel: this.channel, kw: this.kw, size: 6 });
+        const r = await wlqApi('/api/wlq/goods?' + params);
+        if (r.code !== 0) return wlqToast(r.msg);
+        if (!r.data.list.length) { document.getElementById('wlq-mk-end').style.display = 'block'; return; }
+        r.data.list.forEach((g, i) => {
+          const col = cols[i % cols.length];   // 按序号交替分配左右两列
+          const card = document.createElement('article');
+          card.className = 'wlq-goods-card';
+          card.style.animationDelay = (i * 0.05) + 's';   // 入场动画错开
+          card.onclick = () => wlqToast('商品详情：' + g.title.slice(0, 10) + '…');
+          card.innerHTML = `
+            <img src="${g.cover}" alt="${g.title}" loading="lazy">
+            <div class="wlq-goods-info">
+              <p class="wlq-goods-comment">${g.comment}</p>
+              <h3 class="wlq-goods-title">${g.title}</h3>
+              ${g.coupon ? `<div class="wlq-goods-tags"><span>${g.coupon}</span></div>` : ''}
+              <div class="wlq-goods-price">
+                <span class="wlq-price-final">券后 ¥${g.final_price}</span>
+                <span class="wlq-sold">已售${wlqFmtNum(g.sold)}</span>
+              </div>
+            </div>`;
+          col.appendChild(card);
+        });
+      },
+      switch(el, name) {
+        if (this.channel === name) return;
+        document.querySelectorAll('#wlq-mk-channel span').forEach(s => s.classList.remove('wlq-on'));
+        el.classList.add('wlq-on');
+        this.channel = name; this.load(true);
+      }
+    };
+    document.addEventListener('DOMContentLoaded', () => {
+      wlqMarket.loadEntries();
+      wlqMarket.load(true);
+      document.querySelectorAll('#wlq-mk-channel span').forEach(s =>
+        s.onclick = () => wlqMarket.switch(s, s.textContent));
+      const doSearch = () => { wlqMarket.kw = document.getElementById('wlq-mk-kw').value.trim(); wlqSaveHistory(wlqMarket.kw); wlqMarket.load(true); };
+      document.getElementById('wlq-mk-search').onclick = doSearch;
+      document.getElementById('wlq-mk-kw').addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
+    });
+    wlqRenderTabbar('market');
+    wlqRenderBacktop();
+  </script>
+</body>
+</html>

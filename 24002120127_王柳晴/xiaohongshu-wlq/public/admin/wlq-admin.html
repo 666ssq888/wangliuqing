@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 后台管理：登录 + 仪表盘(canvas图表) + 笔记/商品/用户 CRUD
+       作者：王柳晴(wlq)  学号：24002120127  时间：2026-12-06
+       管理员账号：wlq / 24002120127（配置见 server/wlq-config.js） -->
+  <title>后台管理 - 仿小红书</title>
+  <link rel="stylesheet" href="css/wlq-admin.css">
+</head>
+<body>
+
+  <!-- ===== 管理员登录（未登录时显示，后台接口401拦截） ===== -->
+  <section class="wlq-admin-login" id="wlq-admin-login">
+    <div class="wlq-admin-login-card">
+      <h2>后台管理登录</h2>
+      <p class="wlq-sub-text">未登录访问管理接口将被拦截（401）</p>
+      <form id="wlq-admin-form" novalidate>
+        <input name="username" placeholder="管理员用户名（wlq）">
+        <input name="password" type="password" placeholder="密码（24002120127）">
+        <button class="wlq-admin-btn">登录</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== 管理主界面 ===== -->
+  <main id="wlq-admin-main" hidden>
+    <header class="wlq-admin-head">
+      <h2>仿小红书后台管理</h2>
+      <span class="wlq-sub-text">管理员：wlq（王柳晴 24002120127）</span>
+      <button class="wlq-admin-logout" id="wlq-admin-logout">退出</button>
+    </header>
+
+    <!-- 仪表盘（数据来自 /api/wlq/admin/stats） -->
+    <section class="wlq-dash-cards" id="wlq-dash-cards"></section>
+    <section class="wlq-dash-charts">
+      <div class="wlq-dash-chart"><h4>近7天新增笔记</h4><canvas id="wlq-chart-line" width="420" height="170"></canvas></div>
+      <div class="wlq-dash-chart"><h4>各频道笔记分布</h4><canvas id="wlq-chart-bar" width="420" height="170"></canvas></div>
+    </section>
+
+    <!-- 实体管理（tab 切换：笔记/商品/用户） -->
+    <nav class="wlq-admin-tabs">
+      <span class="wlq-on" data-entity="notes">笔记管理</span>
+      <span data-entity="goods">商品管理</span>
+      <span data-entity="users">用户管理</span>
+    </nav>
+
+    <div class="wlq-admin-tools">
+      <input id="wlq-admin-kw" placeholder="搜索关键字…">
+      <button id="wlq-admin-search">搜索</button>
+      <button id="wlq-admin-add">+ 新增</button>
+    </div>
+
+    <table class="wlq-admin-table" id="wlq-admin-table"></table>
+
+    <div class="wlq-admin-page" id="wlq-admin-page"></div>
+  </main>
+
+  <!-- 新增/编辑弹窗 -->
+  <div class="wlq-modal" id="wlq-modal" hidden>
+    <div class="wlq-modal-card">
+      <h4 id="wlq-modal-title">编辑</h4>
+      <div id="wlq-modal-fields"></div>
+      <div class="wlq-modal-btns">
+        <button onclick="document.getElementById('wlq-modal').hidden=true">取消</button>
+        <button class="wlq-modal-save" id="wlq-modal-save">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/wlq-api.js"></script>
+  <script src="wlq-admin.js"></script>
+</body>
+</html>
