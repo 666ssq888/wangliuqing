@@ -1,10 +1,9 @@
 /**
- * ============================================================
+ * 姓名：wlq | 学号：24002120127
+ * 时间：2026-12-11 | 大模型：GLM-5.3-Flash
  * 文件名：wlq-db.js  数据库层（SQLite，Node 24 内置 node:sqlite）
- * 作者：王柳晴(wlq)  学号：24002120127  时间：2026-12-06
  * 说明：真实数据库建表 + 种子数据；三张业务表 notes/goods/users
  *       外加 sessions(登录会话) 与 messages(消息)
- * ============================================================
  */
 const { DatabaseSync } = require('node:sqlite');
 const path = require('path');
@@ -21,73 +20,73 @@ const db = new DatabaseSync(path.join(__dirname, '..', config.dbFile));
 db.exec(`
 CREATE TABLE IF NOT EXISTS wlq_users (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
-  username TEXT UNIQUE NOT NULL,          -- 用户名（登录用）
-  nickname TEXT NOT NULL,                 -- 昵称（展示用）
-  password TEXT NOT NULL,                 -- scrypt 加密后的密文 salt:hash
-  red_id TEXT NOT NULL,                   -- 小红书号
-  bio TEXT DEFAULT '',                    -- 简介
-  avatar TEXT DEFAULT '/assets/img/a1.jpg',
-  follows INTEGER DEFAULT 0,
-  fans INTEGER DEFAULT 0,
-  likes INTEGER DEFAULT 0,
-  created_at TEXT DEFAULT (datetime('now','localtime'))
+  wlq_username TEXT UNIQUE NOT NULL,      -- 用户名（登录用）
+  wlq_nickname TEXT NOT NULL,             -- 昵称（展示用）
+  wlq_password TEXT NOT NULL,             -- scrypt 加密后的密文 salt:hash
+  wlq_red_id TEXT NOT NULL,               -- 小红书号
+  wlq_bio TEXT DEFAULT '',                -- 简介
+  wlq_avatar TEXT DEFAULT '/assets/img/a1.jpg',
+  wlq_follows INTEGER DEFAULT 0,
+  wlq_fans INTEGER DEFAULT 0,
+  wlq_likes INTEGER DEFAULT 0,
+  wlq_created_at TEXT DEFAULT (datetime('now','localtime'))
 );
 
 CREATE TABLE IF NOT EXISTS wlq_notes (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
-  title TEXT NOT NULL,                    -- 笔记标题
-  cover TEXT NOT NULL,                    -- 封面图（本地路径）
-  images TEXT DEFAULT '[]',               -- 详情轮播图 JSON 数组
-  content TEXT DEFAULT '',                -- 正文
-  channel TEXT DEFAULT '推荐',            -- 频道：推荐/穿搭/美食/旅游/家居/美妆
-  city TEXT DEFAULT '',                   -- 同城（城市名，空则不属于同城）
-  author_name TEXT NOT NULL,              -- 作者昵称
-  author_avatar TEXT NOT NULL,            -- 作者头像
-  likes INTEGER DEFAULT 0,                -- 点赞数
-  collects INTEGER DEFAULT 0,             -- 收藏数
-  comments INTEGER DEFAULT 0,             -- 评论数
-  video INTEGER DEFAULT 0,                -- 1=视频笔记（播放角标）
-  created_at TEXT DEFAULT (datetime('now','localtime'))
+  wlq_title TEXT NOT NULL,                -- 笔记标题
+  wlq_cover TEXT NOT NULL,                -- 封面图（本地路径）
+  wlq_images TEXT DEFAULT '[]',           -- 详情轮播图 JSON 数组
+  wlq_content TEXT DEFAULT '',            -- 正文
+  wlq_channel TEXT DEFAULT '推荐',         -- 频道：推荐/穿搭/美食/旅游/家居/美妆
+  wlq_city TEXT DEFAULT '',               -- 同城（城市名，空则不属于同城）
+  wlq_author_name TEXT NOT NULL,          -- 作者昵称
+  wlq_author_avatar TEXT NOT NULL,        -- 作者头像
+  wlq_likes INTEGER DEFAULT 0,            -- 点赞数
+  wlq_collects INTEGER DEFAULT 0,         -- 收藏数
+  wlq_comments INTEGER DEFAULT 0,         -- 评论数
+  wlq_video INTEGER DEFAULT 0,            -- 1=视频笔记（播放角标）
+  wlq_created_at TEXT DEFAULT (datetime('now','localtime'))
 );
 
 CREATE TABLE IF NOT EXISTS wlq_goods (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
-  title TEXT NOT NULL,                    -- 商品标题
-  cover TEXT NOT NULL,                    -- 商品图
-  price REAL NOT NULL,                    -- 现价
-  coupon TEXT DEFAULT '',                 -- 券信息（如 满15减10）
-  final_price REAL NOT NULL,              -- 券后价
-  sold INTEGER DEFAULT 0,                 -- 已售数量
-  channel TEXT DEFAULT '推荐',            -- 频道：推荐/穿搭/运动/食饮/生鲜/潮玩/家居
-  comment TEXT DEFAULT '',                -- 买家评论
-  created_at TEXT DEFAULT (datetime('now','localtime'))
+  wlq_title TEXT NOT NULL,                -- 商品标题
+  wlq_cover TEXT NOT NULL,                -- 商品图
+  wlq_price REAL NOT NULL,                -- 现价
+  wlq_coupon TEXT DEFAULT '',             -- 券信息（如 满15减10）
+  wlq_final_price REAL NOT NULL,          -- 券后价
+  wlq_sold INTEGER DEFAULT 0,             -- 已售数量
+  wlq_channel TEXT DEFAULT '推荐',         -- 频道：推荐/穿搭/运动/食饮/生鲜/潮玩/家居
+  wlq_comment TEXT DEFAULT '',            -- 买家评论
+  wlq_created_at TEXT DEFAULT (datetime('now','localtime'))
 );
 
 CREATE TABLE IF NOT EXISTS wlq_messages (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
-  name TEXT NOT NULL,                     -- 消息来源名
-  avatar TEXT NOT NULL,
-  preview TEXT NOT NULL,                  -- 最后一条消息摘要
-  time_text TEXT NOT NULL,                -- 展示时间（昨天/10-09）
-  unread INTEGER DEFAULT 0                -- 未读红点 1/0
+  wlq_name TEXT NOT NULL,                 -- 消息来源名
+  wlq_avatar TEXT NOT NULL,
+  wlq_preview TEXT NOT NULL,              -- 最后一条消息摘要
+  wlq_time_text TEXT NOT NULL,            -- 展示时间（昨天/10-09）
+  wlq_unread INTEGER DEFAULT 0            -- 未读红点 1/0
 );
 
 CREATE TABLE IF NOT EXISTS wlq_sessions (
-  token TEXT PRIMARY KEY,                 -- 会话令牌
-  user_id INTEGER NOT NULL,
-  role TEXT DEFAULT 'user',               -- user / admin
-  created_at TEXT DEFAULT (datetime('now','localtime')),
-  expire_at INTEGER NOT NULL              -- 过期时间戳
+  wlq_token TEXT PRIMARY KEY,             -- 会话令牌
+  wlq_user_id INTEGER NOT NULL,
+  wlq_role TEXT DEFAULT 'user',           -- user / admin
+  wlq_created_at TEXT DEFAULT (datetime('now','localtime')),
+  wlq_expire_at INTEGER NOT NULL          -- 过期时间戳
 );
 `);
 
 /* ---------------- 种子数据（仅首次为空时写入） ---------------- */
-function wlqSeed() {
+function wlq_seed() {
   const c1 = db.prepare('SELECT COUNT(*) AS n FROM wlq_notes').get().n;
   if (c1 > 0) return;
 
   const insNote = db.prepare(
-    `INSERT INTO wlq_notes (title, cover, images, content, channel, city, author_name, author_avatar, likes, collects, comments, video, created_at)
+    `INSERT INTO wlq_notes (wlq_title, wlq_cover, wlq_images, wlq_content, wlq_channel, wlq_city, wlq_author_name, wlq_author_avatar, wlq_likes, wlq_collects, wlq_comments, wlq_video, wlq_created_at)
      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)`);
 
   const N = [
@@ -111,7 +110,7 @@ function wlqSeed() {
   N.forEach(r => insNote.run(...r));
 
   const insGoods = db.prepare(
-    `INSERT INTO wlq_goods (title, cover, price, coupon, final_price, sold, channel, comment, created_at)
+    `INSERT INTO wlq_goods (wlq_title, wlq_cover, wlq_price, wlq_coupon, wlq_final_price, wlq_sold, wlq_channel, wlq_comment, wlq_created_at)
      VALUES (?,?,?,?,?,?,?,?,?)`);
   const G = [
     ['FANCI范琦 · 紫藤花925银手链 送礼有面','/assets/img/g-bracelet.jpg',59,'立减50元',27.9,646,'推荐','“送人很有面，不错不…”'],
@@ -126,7 +125,7 @@ function wlqSeed() {
   G.forEach(r => insGoods.run(...r));
 
   const insMsg = db.prepare(
-    `INSERT INTO wlq_messages (name, avatar, preview, time_text, unread) VALUES (?,?,?,?,?)`);
+    `INSERT INTO wlq_messages (wlq_name, wlq_avatar, wlq_preview, wlq_time_text, wlq_unread) VALUES (?,?,?,?,?)`);
   [
     ['活动消息','/assets/img/a10.jpg','学分们集合！看看院人们最近在玩啥？','10-26',1],
     ['账号小秘薯','/assets/img/a9.jpg','【规则小课堂】导流避坑指南请查收嘿…','10-09',0]
@@ -135,10 +134,10 @@ function wlqSeed() {
   // 内置演示账号（密码 123456，scrypt 加盐加密存储）
   const demoSalt = require('crypto').randomBytes(16).toString('hex');
   const demoHash = `${demoSalt}:${require('crypto').scryptSync('123456', demoSalt, 32).toString('hex')}`;
-  db.prepare(`INSERT INTO wlq_users (username, nickname, password, red_id, bio, avatar, follows, fans, likes)
+  db.prepare(`INSERT INTO wlq_users (wlq_username, wlq_nickname, wlq_password, wlq_red_id, wlq_bio, wlq_avatar, wlq_follows, wlq_fans, wlq_likes)
               VALUES (?,?,?,?,?,?,?,?,?)`)
     .run('wlq01', 'wlq王柳晴', demoHash, '24002120127', '高级网页设计课程作业 · 仿小红书练习 ✨', '/assets/img/a11.jpg', 128, 356, 12000);
 }
-wlqSeed();
+wlq_seed();
 
 module.exports = db;

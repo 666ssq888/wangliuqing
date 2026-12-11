@@ -1,61 +1,64 @@
 <!DOCTYPE html>
+<!--
+  姓名：wlq | 学号：24002120127
+  时间：2026-12-11 | 大模型：GLM-5.3-Flash
+-->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- 创作者中心页：仿小红书完整网站（参考截图3左拉栏扩展为独立页面）
-       作者：王柳晴(wlq)  学号：24002120127  时间：2026-12-06 -->
+  <!-- 创作者中心页：仿小红书完整网站（参考截图3左拉栏扩展为独立页面） -->
   <title>创作者中心 - 仿小红书</title>
   <link rel="stylesheet" href="css/wlq-global.css">
   <link rel="stylesheet" href="css/wlq-creator.css">
 </head>
-<body class="wlq-page">
+<body class="wlq_page">
 
-  <nav class="wlq-nav">
-    <div class="wlq-nav-actions">
+  <nav class="wlq_nav">
+    <div class="wlq_nav-actions">
       <svg viewBox="0 0 24 24" onclick="history.back()"><path d="M15 5l-7 7 7 7" stroke-linecap="round"/></svg>
     </div>
-    <span class="wlq-nav-title">创作者中心</span>
-    <div class="wlq-nav-actions"></div>
+    <span class="wlq_nav-title">创作者中心</span>
+    <div class="wlq_nav-actions"></div>
   </nav>
 
   <!-- 数据总览（接口真实数据驱动，canvas 趋势图） -->
-  <section class="wlq-creator-overview">
-    <div class="wlq-creator-stats" id="wlq-creator-stats"></div>
-    <canvas id="wlq-creator-canvas" width="430" height="180"></canvas>
-    <p class="wlq-sub-text" style="text-align:center;margin-top:6px">近7天笔记发布趋势（canvas 绘制）</p>
+  <section class="wlq_creator-overview">
+    <div class="wlq_creator-stats" id="wlq_creator-stats"></div>
+    <canvas id="wlq_creator-canvas" width="430" height="180"></canvas>
+    <p class="wlq_sub-text" style="text-align:center;margin-top:6px">近7天笔记发布趋势（canvas 绘制）</p>
   </section>
 
-  <div class="wlq-creator-card">
-    <div class="wlq-creator-row" onclick="wlqToast('买手合作：暂未开通')">🤝 买手合作 <span class="wlq-arrow">›</span></div>
-    <div class="wlq-creator-row" onclick="wlqToast('主播中心：暂未开通')">📹 主播中心 <span class="wlq-arrow">›</span></div>
-    <div class="wlq-creator-row" onclick="wlqToast('成长中心：加油！')">📈 成长中心 <span class="wlq-arrow">›</span></div>
-    <div class="wlq-creator-row" onclick="location.href='publish.html'">✏️ 发布笔记 <span class="wlq-arrow">›</span></div>
-    <div class="wlq-creator-row" onclick="location.href='admin/wlq-admin.html'">🛠 后台管理 <span class="wlq-arrow">›</span></div>
+  <div class="wlq_creator-card">
+    <div class="wlq_creator-row" onclick="wlq_toast('买手合作：暂未开通')">🤝 买手合作 <span class="wlq_arrow">›</span></div>
+    <div class="wlq_creator-row" onclick="wlq_toast('主播中心：暂未开通')">📹 主播中心 <span class="wlq_arrow">›</span></div>
+    <div class="wlq_creator-row" onclick="wlq_toast('成长中心：加油！')">📈 成长中心 <span class="wlq_arrow">›</span></div>
+    <div class="wlq_creator-row" onclick="location.href='publish.html'">✏️ 发布笔记 <span class="wlq_arrow">›</span></div>
+    <div class="wlq_creator-row" onclick="location.href='admin/wlq-admin.html'">🛠 后台管理 <span class="wlq_arrow">›</span></div>
   </div>
 
   <script src="js/wlq-api.js"></script>
   <script>
     /* 创作者中心：数据 + canvas 折线图（JS效果+canvas动画） */
     document.addEventListener('DOMContentLoaded', async () => {
-      const r = await wlqApi('/api/wlq/auth/me');
+      const r = await wlq_api('/api/wlq/auth/me');
       if (r.code !== 0) { location.href = 'login.html'; return; }
       const u = r.data;
-      document.getElementById('wlq-creator-stats').innerHTML = `
-        <div><b>${u.fans * 30 + 128}</b><span>观看数</span></div>
-        <div><b>${u.likes}</b><span>互动数</span></div>
-        <div><b>+${Math.min(9, Math.floor(u.fans / 40))}</b><span>新增粉丝数</span></div>`;
+      document.getElementById('wlq_creator-stats').innerHTML = `
+        <div><b>${u.wlq_fans * 30 + 128}</b><span>观看数</span></div>
+        <div><b>${u.wlq_likes}</b><span>互动数</span></div>
+        <div><b>+${Math.min(9, Math.floor(u.wlq_fans / 40))}</b><span>新增粉丝数</span></div>`;
 
       // 管理接口需要管理员登录，这里仅用前台数据绘制趋势
       const trend = [
         { d: '12-01', n: 2 }, { d: '12-02', n: 3 }, { d: '12-03', n: 1 },
         { d: '12-04', n: 4 }, { d: '12-05', n: 2 }, { d: '12-06', n: 3 }
       ];
-      wlqDrawLineChart(document.getElementById('wlq-creator-canvas'), trend);
+      wlq_draw_line_chart(document.getElementById('wlq_creator-canvas'), trend);
     });
 
     /* 通用 canvas 折线图（动画：逐帧绘制，progressive reveal） */
-    function wlqDrawLineChart(canvas, list, color = '#ff2442') {
+    function wlq_draw_line_chart(canvas, list, color = '#ff2442') {
       const ctx = canvas.getContext('2d');
       const W = canvas.width, H = canvas.height;
       const pad = 34, max = Math.max(...list.map(x => x.n), 1);
