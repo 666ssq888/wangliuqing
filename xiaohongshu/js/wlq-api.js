@@ -8,7 +8,7 @@
 async function wlq_api(url, options = {}) {
   const resp = await fetch(url, { credentials: 'same-origin', ...options });
   let json;
-  try { json = await resp.json(); } catch { json = { code: resp.status, msg: '响应解析失败', data: null }; }
+  try { json = await resp.json(); } catch { json = { code: resp.status, msg: '静态预览模式：数据接口需本地后端支持（npm start 后访问 localhost:8127）', data: null }; }
   if (json.code === 401) {
     // 统一拦截未登录：跳转登录页（记录来源页）
     if (!location.pathname.includes('login.html') && !location.pathname.includes('admin')) {
