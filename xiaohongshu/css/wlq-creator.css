@@ -1,33 +1,33 @@
-/* =========================================================
-   创作者中心样式 wlq-creator.css
-   作者：王柳晴(wlq)  学号：24002120127  时间：2026-12-06
-   ========================================================= */
+/*
+  姓名：wlq | 学号：24002120127
+  时间：2026-12-11 | 大模型：GLM-5.3-Flash
+*/
 
-.wlq-creator-overview {
-  background: var(--wlq-card); border-radius: 14px;
+.wlq_creator-overview {
+  background: var(--wlq_card); border-radius: 14px;
   margin: 14px; padding: 16px;
-  animation: wlqCardIn .4s ease;
+  animation: wlq_card_in .4s ease;
 }
-@keyframes wlqCardIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes wlq_card_in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
-.wlq-creator-stats { display: flex; text-align: center; margin-bottom: 12px; }
-.wlq-creator-stats div { flex: 1; }
-.wlq-creator-stats b { font-size: 20px; display: block; }
-.wlq-creator-stats span { font-size: 12px; color: var(--wlq-sub); }
+.wlq_creator-stats { display: flex; text-align: center; margin-bottom: 12px; }
+.wlq_creator-stats div { flex: 1; }
+.wlq_creator-stats b { font-size: 20px; display: block; }
+.wlq_creator-stats span { font-size: 12px; color: var(--wlq_sub); }
 
 /* 宽度自适应容器 */
-.wlq-creator-overview canvas { width: 100%; }
+.wlq_creator-overview canvas { width: 100%; }
 
-.wlq-creator-card {
-  background: var(--wlq-card); border-radius: 14px;
+.wlq_creator-card {
+  background: var(--wlq_card); border-radius: 14px;
   margin: 0 14px; padding: 6px 16px;
 }
-.wlq-creator-row {
+.wlq_creator-row {
   display: flex; align-items: center; gap: 6px;
   padding: 14px 0; font-size: 15px;
-  border-bottom: 1px solid var(--wlq-line);
+  border-bottom: 1px solid var(--wlq_line);
   transition: opacity .2s; cursor: pointer;
 }
-.wlq-creator-row:last-child { border-bottom: none; }
-.wlq-creator-row:active { opacity: .6; }
-.wlq-arrow { margin-left: auto; color: var(--wlq-sub); }
+.wlq_creator-row:last-child { border-bottom: none; }
+.wlq_creator-row:active { opacity: .6; }
+.wlq_arrow { margin-left: auto; color: var(--wlq_sub); }

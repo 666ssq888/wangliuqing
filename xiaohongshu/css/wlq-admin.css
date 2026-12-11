@@ -1,123 +1,276 @@
-/* =========================================================
-   后台管理样式 wlq-admin.css
-   作者：王柳晴(wlq)  学号：24002120127  时间：2026-12-06
-   ========================================================= */
+/*
+  姓名：wlq | 学号：24002120127 ／ 时间：2026-12-11 | 大模型：GLM-5.3-Flash
+  文件名：wlq-admin.css  后台管理面板样式
+  布局：左侧固定导航(#232936 220px) + 内容区(#f5f7fa) | 白卡片圆角12px + 细腻阴影
+  主色：小红书红 #ff2442 | 辅助蓝 #4d9bef 绿 #34c77b 橙 #f5b940
+*/
 
-body { max-width: 900px; background: #101010; }
+/* ---------- 基础重置 ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+button { border: 0; background: none; cursor: pointer; font-family: inherit; }
+input, textarea { border: 0; outline: none; font-family: inherit; background: none; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  font-size: 14px; color: #2b3245; background: #f5f7fa;
+}
 
-/* 登录框 */
-.wlq-admin-login {
-  position: fixed; inset: 0; z-index: 50;
+/* ==================== 登录视图（渐变深色背景 + 居中白卡片） ==================== */
+.wlq_login {
+  position: fixed; inset: 0; z-index: 100;
   display: flex; align-items: center; justify-content: center;
-  background: #101010;
+  background: linear-gradient(135deg, #232936 0%, #2d2440 55%, #3a1f31 100%);
 }
-.wlq-admin-login[hidden] { display: none; }
-.wlq-admin-login-card {
-  width: 90%; max-width: 340px; background: #1c1c1c;
-  border-radius: 14px; padding: 26px 22px;
-  animation: wlqModalIn .4s ease;
+.wlq_login[hidden] { display: none; }
+.wlq_login-card {
+  width: 90%; max-width: 380px; background: #fff; border-radius: 16px;
+  padding: 32px 30px 28px; box-shadow: 0 14px 44px rgba(0, 0, 0, .28);
+  animation: wlq_card_in .4s ease;
 }
-.wlq-admin-login-card h2 { margin-bottom: 6px; }
-.wlq-admin-login-card > p { margin-bottom: 16px; }
-.wlq-admin-login-card input {
-  width: 100%; height: 40px; background: #262626; border-radius: 8px;
-  padding: 0 12px; margin-bottom: 12px; font-size: 13px;
-}
-.wlq-admin-btn {
-  width: 100%; height: 42px; background: #ff2442; color: #fff;
-  border-radius: 21px; font-size: 14px; font-weight: 600;
-}
-
-/* 头部 */
-.wlq-admin-head { display: flex; align-items: baseline; gap: 12px; padding: 18px 16px 6px; }
-.wlq-admin-head h2 { font-size: 18px; }
-.wlq-admin-logout {
-  margin-left: auto; font-size: 12px; color: #ff2442;
-  border: 1px solid #ff2442; border-radius: 14px; padding: 4px 12px;
-}
-
-/* 仪表盘 */
-.wlq-dash-cards { display: flex; gap: 10px; padding: 10px 16px; }
-.wlq-dash-cards div {
-  flex: 1; background: #1c1c1c; border-radius: 12px;
-  padding: 14px 6px; text-align: center;
-  animation: wlqModalIn .4s ease backwards;
-}
-.wlq-dash-cards b { font-size: 20px; display: block; }
-.wlq-dash-cards span { font-size: 11px; color: #8c8c8c; }
-.wlq-dash-charts { display: flex; gap: 10px; padding: 4px 16px 12px; }
-.wlq-dash-chart {
-  flex: 1; background: #1c1c1c; border-radius: 12px; padding: 10px;
-}
-.wlq-dash-chart h4 { font-size: 12px; color: #8c8c8c; margin-bottom: 6px; }
-.wlq-dash-chart canvas { width: 100%; }
-
-/* 实体 tab */
-.wlq-admin-tabs { display: flex; gap: 4px; padding: 0 16px; border-bottom: 1px solid #2b2b2b; }
-.wlq-admin-tabs span {
-  padding: 10px 16px; font-size: 14px; color: #8c8c8c;
-  cursor: pointer; position: relative; transition: color .2s;
-}
-.wlq-admin-tabs span.wlq-on { color: #fff; font-weight: 700; }
-.wlq-admin-tabs span.wlq-on::after {
-  content: ""; position: absolute; left: 50%; transform: translateX(-50%);
-  bottom: 0; width: 20px; height: 3px; background: #ff2442; border-radius: 2px;
-}
-
-/* 工具行 */
-.wlq-admin-tools { display: flex; gap: 8px; padding: 12px 16px; }
-.wlq-admin-tools input {
-  flex: 1; height: 34px; background: #1c1c1c; border-radius: 17px;
-  padding: 0 14px; font-size: 13px;
-}
-.wlq-admin-tools button {
-  height: 34px; padding: 0 14px; border-radius: 17px;
-  background: #262626; color: #fff; font-size: 13px;
-  transition: transform .15s;
-}
-.wlq-admin-tools button:active { transform: scale(.94); }
-.wlq-admin-tools button#add { background: #ff2442; }
-
-/* 数据表格 */
-.wlq-admin-table { width: calc(100% - 32px); margin: 0 16px; border-collapse: collapse; font-size: 12px; }
-.wlq-admin-table th, .wlq-admin-table td {
-  padding: 9px 8px; text-align: left; border-bottom: 1px solid #232323;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 120px;
-}
-.wlq-admin-table th { color: #8c8c8c; font-weight: 500; }
-.wlq-admin-table td button {
-  font-size: 11px; padding: 3px 9px; border-radius: 5px; margin-right: 4px;
-}
-.wlq-admin-table .op-edit { background: #26344a; color: #7db1ff; }
-.wlq-admin-table .op-del { background: #3a1a22; color: #ff5c72; }
-
-/* 分页 */
-.wlq-admin-page { display: flex; align-items: center; gap: 10px; padding: 14px 16px; font-size: 12px; color: #8c8c8c; }
-.wlq-admin-page button { padding: 4px 12px; background: #1c1c1c; color: #fff; border-radius: 6px; font-size: 13px; }
-.wlq-admin-page button:disabled { opacity: .35; }
-
-/* 弹窗 */
-.wlq-modal {
-  position: fixed; inset: 0; z-index: 60;
-  background: rgba(0,0,0,.7);
+.wlq_login-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+.wlq_logo-mark {
+  width: 38px; height: 38px; border-radius: 10px; flex: none;
+  background: #ff2442; color: #fff; font-size: 18px; font-weight: 700;
   display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 10px rgba(255, 36, 66, .35);
 }
-.wlq-modal[hidden] { display: none; }
-.wlq-modal-card {
-  width: 88%; max-width: 420px; max-height: 80vh; overflow-y: auto;
-  background: #1c1c1c; border-radius: 14px; padding: 18px;
-  animation: wlqModalIn .3s ease;
+.wlq_login-brand-text b { display: block; font-size: 16px; color: #232936; line-height: 1.3; }
+.wlq_login-brand-text i { font-style: normal; font-size: 12px; color: #9aa4b5; }
+.wlq_login-card h2 { font-size: 20px; color: #232936; margin-bottom: 6px; }
+.wlq_login-tip { font-size: 12px; color: #9aa4b5; margin-bottom: 22px; }
+.wlq_field { display: block; margin-bottom: 16px; }
+.wlq_field > span { display: block; font-size: 13px; color: #5b6478; margin-bottom: 6px; }
+.wlq_field input {
+  width: 100%; height: 42px; border: 1px solid #e3e8f0; border-radius: 10px;
+  padding: 0 14px; font-size: 14px; color: #2b3245; background: #f8fafc;
+  transition: border-color .2s, box-shadow .2s, background .2s;
 }
-.wlq-modal-card h4 { margin-bottom: 12px; font-size: 15px; }
-.wlq-modal-card label { display: block; font-size: 12px; color: #8c8c8c; margin-bottom: 10px; }
-.wlq-modal-card input {
-  width: 100%; height: 36px; margin-top: 4px;
-  background: #262626; border-radius: 8px; padding: 0 10px; font-size: 13px;
+.wlq_field input:focus { border-color: #ff2442; box-shadow: 0 0 0 3px rgba(255, 36, 66, .12); background: #fff; }
+.wlq_login-btn {
+  width: 100%; height: 44px; margin-top: 8px; border-radius: 22px;
+  background: #ff2442; color: #fff; font-size: 15px; font-weight: 600;
+  transition: background .2s, box-shadow .2s, transform .15s;
 }
-.wlq-modal-btns { display: flex; gap: 10px; margin-top: 6px; }
-.wlq-modal-btns button {
-  flex: 1; height: 38px; border-radius: 19px; font-size: 14px; background: #262626;
-}
-.wlq-modal-btns .wlq-modal-save { background: #ff2442; color: #fff; font-weight: 600; }
+.wlq_login-btn:hover { background: #ff3d55; box-shadow: 0 6px 16px rgba(255, 36, 66, .35); }
+.wlq_login-btn:active { transform: scale(.97); }
+.wlq_login-btn:disabled { opacity: .6; cursor: not-allowed; }
 
-@keyframes wlqModalIn { from { opacity: 0; transform: translateY(16px) scale(.97); } to { opacity: 1; transform: none; } }
+/* ==================== 整体布局：侧边栏 + 内容区 ==================== */
+.wlq_layout { display: flex; min-height: 100vh; }
+.wlq_layout[hidden] { display: none; }
+
+/* 左侧固定导航 */
+.wlq_sidebar {
+  position: fixed; left: 0; top: 0; bottom: 0; width: 220px; z-index: 20;
+  background: #232936; display: flex; flex-direction: column; padding: 20px 14px 18px;
+}
+.wlq_sidebar-brand {
+  display: flex; align-items: center; gap: 10px;
+  padding: 2px 8px 18px; border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+.wlq_sidebar-brand .wlq_logo-mark { box-shadow: none; }
+.wlq_sidebar-brand-text b { display: block; color: #fff; font-size: 15px; line-height: 1.35; }
+.wlq_sidebar-brand-text i { font-style: normal; font-size: 12px; color: #8b95a7; }
+.wlq_sidebar-nav { flex: 1; margin-top: 16px; display: flex; flex-direction: column; gap: 6px; }
+.wlq_nav-item {
+  position: relative; display: flex; align-items: center; gap: 10px;
+  height: 44px; padding: 0 14px; border-radius: 10px;
+  color: #9aa4b5; font-size: 14px; text-decoration: none;
+  transition: background .2s, color .2s;
+}
+.wlq_nav-item svg {
+  width: 20px; height: 20px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.7;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.wlq_nav-item:hover { color: #fff; background: rgba(255, 255, 255, .06); }
+.wlq_nav-item.wlq_active { color: #fff; background: rgba(255, 36, 66, .18); }
+.wlq_nav-item.wlq_active::before {
+  content: ""; position: absolute; left: -14px; top: 8px; bottom: 8px; width: 3px;
+  border-radius: 2px; background: #ff2442;
+}
+.wlq_sidebar-logout {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; height: 42px; border-radius: 10px; margin-top: 12px;
+  background: #ff2442; color: #fff; font-size: 14px; font-weight: 600;
+  transition: background .2s, transform .15s, box-shadow .2s;
+}
+.wlq_sidebar-logout svg {
+  width: 18px; height: 18px; fill: none; stroke: currentColor;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.wlq_sidebar-logout:hover { background: #ff3d55; box-shadow: 0 6px 14px rgba(255, 36, 66, .3); }
+.wlq_sidebar-logout:active { transform: scale(.97); }
+
+/* 内容区 */
+.wlq_content { flex: 1; margin-left: 220px; padding: 24px; min-width: 0; }
+.wlq_view { animation: wlq_view_in .35s ease; }
+.wlq_view-head { margin-bottom: 20px; }
+.wlq_view-head h2 { font-size: 22px; color: #232936; }
+.wlq_view-head p { font-size: 13px; color: #9aa4b5; margin-top: 4px; }
+
+/* ==================== 仪表盘：统计卡片 ==================== */
+.wlq_stat-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 16px; }
+.wlq_stat-card {
+  background: #fff; border-radius: 12px; padding: 20px;
+  display: flex; align-items: center; gap: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+  animation: wlq_card_in .4s ease backwards;
+}
+.wlq_stat-card:nth-child(1) { animation-delay: .02s; }
+.wlq_stat-card:nth-child(2) { animation-delay: .08s; }
+.wlq_stat-card:nth-child(3) { animation-delay: .14s; }
+.wlq_stat-card:nth-child(4) { animation-delay: .20s; }
+.wlq_stat-icon {
+  width: 48px; height: 48px; border-radius: 50%; flex: none;
+  display: flex; align-items: center; justify-content: center; color: #fff;
+}
+.wlq_stat-icon svg {
+  width: 24px; height: 24px; fill: none; stroke: currentColor;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.wlq_stat-icon.wlq_c-red { background: linear-gradient(135deg, #ff5c72, #ff2442); }
+.wlq_stat-icon.wlq_c-blue { background: linear-gradient(135deg, #6fb2f5, #4d9bef); }
+.wlq_stat-icon.wlq_c-green { background: linear-gradient(135deg, #52d694, #34c77b); }
+.wlq_stat-icon.wlq_c-orange { background: linear-gradient(135deg, #f8cb6e, #f5b940); }
+.wlq_stat-num {
+  display: block; font-size: 24px; font-weight: 700; color: #232936;
+  line-height: 1.25; font-variant-numeric: tabular-nums;
+}
+.wlq_stat-label { font-size: 13px; color: #9aa4b5; }
+
+/* 仪表盘：图表卡片 */
+.wlq_chart-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.wlq_chart-card {
+  background: #fff; border-radius: 12px; padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+}
+.wlq_chart-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
+.wlq_chart-head h4 { font-size: 15px; color: #232936; }
+.wlq_chart-head span { font-size: 12px; color: #9aa4b5; }
+.wlq_chart-card canvas { display: block; width: 100%; height: 260px; }
+
+/* ==================== 管理视图：白卡片 + 工具栏 ==================== */
+.wlq_card {
+  background: #fff; border-radius: 12px; padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+}
+.wlq_toolbar { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.wlq_toolbar-title { font-size: 16px; color: #232936; }
+.wlq_toolbar-ops { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.wlq_search-input {
+  width: 220px; height: 36px; border: 1px solid #e3e8f0; border-radius: 18px;
+  padding: 0 16px; font-size: 13px; color: #2b3245; background: #f8fafc;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+}
+.wlq_search-input:focus { border-color: #ff2442; box-shadow: 0 0 0 3px rgba(255, 36, 66, .1); background: #fff; }
+.wlq_btn {
+  height: 36px; padding: 0 18px; border-radius: 18px; font-size: 13px;
+  transition: background .2s, color .2s, border-color .2s, box-shadow .2s, transform .15s;
+}
+.wlq_btn:active { transform: scale(.96); }
+.wlq_btn-ghost { border: 1px solid #dfe5ee; color: #5b6478; background: #fff; }
+.wlq_btn-ghost:hover { color: #ff2442; border-color: #ffb3c0; }
+.wlq_btn-primary { background: #ff2442; color: #fff; font-weight: 600; }
+.wlq_btn-primary:hover { background: #ff3d55; box-shadow: 0 4px 12px rgba(255, 36, 66, .3); }
+
+/* ==================== 数据表格 ==================== */
+.wlq_table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.wlq_table th {
+  text-align: left; padding: 12px; background: #f5f7fa; color: #7a8499;
+  font-weight: 600; font-size: 12px; white-space: nowrap;
+}
+.wlq_table th:first-child { border-radius: 8px 0 0 8px; }
+.wlq_table th:last-child { border-radius: 0 8px 8px 0; }
+.wlq_table th.wlq_th-op { width: 132px; }
+.wlq_table td {
+  padding: 12px; border-bottom: 1px solid #f0f3f8; color: #3d4660;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 180px;
+  vertical-align: middle;
+}
+.wlq_table tbody tr { transition: background .15s; }
+.wlq_table tbody tr:hover { background: #fff7f9; }
+.wlq_thumb { width: 44px; height: 44px; object-fit: cover; border-radius: 8px; display: block; }
+.wlq_thumb-round { border-radius: 50%; }
+.wlq_thumb-fail { display: none; }
+.wlq_tag {
+  display: inline-block; padding: 2px 10px; border-radius: 10px;
+  font-size: 12px; background: rgba(255, 36, 66, .08); color: #ff2442;
+}
+.wlq_tag-blue { background: rgba(77, 155, 239, .12); color: #3f87d6; }
+.wlq_op {
+  padding: 5px 14px; border-radius: 8px; font-size: 12px; margin-right: 6px; background: #fff;
+  transition: background .2s, color .2s, transform .15s;
+}
+.wlq_op:last-child { margin-right: 0; }
+.wlq_op:active { transform: scale(.94); }
+.wlq_op-edit { border: 1px solid #4d9bef; color: #4d9bef; }
+.wlq_op-edit:hover { background: #4d9bef; color: #fff; }
+.wlq_op-del { border: 1px solid #ff2442; color: #ff2442; }
+.wlq_op-del:hover { background: #ff2442; color: #fff; }
+.wlq_empty { text-align: center; color: #9aa4b5; padding: 36px 12px; font-size: 13px; }
+
+/* ==================== 分页条 ==================== */
+.wlq_pagebar { display: flex; align-items: center; gap: 8px; padding-top: 16px; font-size: 13px; color: #7a8499; }
+.wlq_page-info { margin-right: auto; }
+.wlq_page-btn {
+  min-width: 32px; height: 32px; padding: 0 12px; border-radius: 8px;
+  border: 1px solid #e3e8f0; color: #5b6478; background: #fff; font-size: 13px;
+  transition: border-color .2s, color .2s, background .2s;
+}
+.wlq_page-btn:hover:not(:disabled) { border-color: #ff2442; color: #ff2442; }
+.wlq_page-btn.wlq_page-on { background: #ff2442; border-color: #ff2442; color: #fff; }
+.wlq_page-btn:disabled { opacity: .4; cursor: not-allowed; }
+.wlq_page-gap { color: #b9c0cf; }
+
+/* ==================== 新增 / 修改 弹窗 ==================== */
+.wlq_modal {
+  position: fixed; inset: 0; z-index: 80;
+  background: rgba(24, 28, 38, .55);
+  display: flex; align-items: center; justify-content: center;
+  animation: wlq_fade_in .2s ease;
+}
+.wlq_modal[hidden] { display: none; }
+.wlq_modal-card {
+  width: 88%; max-width: 480px; max-height: 82vh;
+  display: flex; flex-direction: column;
+  background: #fff; border-radius: 14px; padding: 22px 24px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, .2);
+  animation: wlq_card_in .3s ease;
+}
+.wlq_modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.wlq_modal-head h4 { font-size: 17px; color: #232936; }
+.wlq_modal-close {
+  width: 30px; height: 30px; border-radius: 8px; color: #9aa4b5;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .2s, color .2s;
+}
+.wlq_modal-close:hover { background: #f5f7fa; color: #ff2442; }
+.wlq_modal-close svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.wlq_modal-body { overflow-y: auto; padding-right: 4px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.wlq_modal-body .wlq_field { margin-bottom: 0; }
+.wlq_modal-body .wlq_field input { background: #fff; }
+.wlq_modal-body .wlq_field-full { grid-column: 1 / -1; }
+.wlq_modal-body textarea {
+  width: 100%; min-height: 72px; border: 1px solid #e3e8f0; border-radius: 10px;
+  padding: 10px 14px; font-size: 13px; color: #2b3245; resize: vertical;
+  transition: border-color .2s, box-shadow .2s;
+}
+.wlq_modal-body textarea:focus { border-color: #ff2442; box-shadow: 0 0 0 3px rgba(255, 36, 66, .1); }
+.wlq_modal-foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+.wlq_modal-foot .wlq_btn { height: 38px; padding: 0 26px; border-radius: 19px; font-size: 14px; }
+
+/* ==================== 右上角 toast 提示 ==================== */
+.wlq_toast {
+  position: fixed; top: 24px; right: 24px; z-index: 200;
+  background: #fff; color: #2b3245; font-size: 13px;
+  padding: 12px 18px 12px 16px; border-radius: 10px;
+  border-left: 3px solid #ff2442;
+  box-shadow: 0 6px 24px rgba(24, 28, 38, .16);
+  animation: wlq_toast_in .3s ease;
+}
+
+/* ==================== 动画 ==================== */
+@keyframes wlq_card_in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes wlq_view_in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes wlq_fade_in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes wlq_toast_in { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }

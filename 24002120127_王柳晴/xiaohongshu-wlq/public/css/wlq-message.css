@@ -1,48 +1,48 @@
-/* =========================================================
-   消息页样式 wlq-message.css
-   作者：王柳晴(wlq)  学号：24002120127  时间：2026-12-06
-   ========================================================= */
+/*
+  姓名：wlq | 学号：24002120127
+  时间：2026-12-11 | 大模型：GLM-5.3-Flash
+*/
 
 /* 快捷入口 */
-.wlq-msg-entries { display: flex; justify-content: space-around; padding: 22px 24px 26px; }
-.wlq-entry-item {
+.wlq_msg-entries { display: flex; justify-content: space-around; padding: 22px 24px 26px; }
+.wlq_entry-item {
   display: flex; flex-direction: column; align-items: center; gap: 10px;
   font-size: 13px; transition: transform .2s;
 }
-.wlq-entry-item:active { transform: scale(.94); }
-.wlq-entry-icon {
+.wlq_entry-item:active { transform: scale(.94); }
+.wlq_entry-icon {
   width: 56px; height: 56px; border-radius: 16px;
   display: flex; align-items: center; justify-content: center;
 }
-.wlq-entry-icon svg { width: 26px; height: 26px; fill: none; stroke: #fff; stroke-width: 1.8; }
-.wlq-entry-like { background: #3a1a22; }
-.wlq-entry-fans { background: #1b2c44; }
-.wlq-entry-at { background: #14332a; }
+.wlq_entry-icon svg { width: 26px; height: 26px; fill: none; stroke: #fff; stroke-width: 1.8; }
+.wlq_entry-like { background: #3a1a22; }
+.wlq_entry-fans { background: #1b2c44; }
+.wlq_entry-at { background: #14332a; }
 
 /* 消息列表 */
-.wlq-msg-list { padding: 0 14px; }
-.wlq-msg-item { display: flex; align-items: center; gap: 12px; padding: 14px 4px; transition: background .2s; }
-.wlq-msg-item:active { background: #1a1a1a; }
-.wlq-msg-avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
-.wlq-msg-body { flex: 1; min-width: 0; }
-.wlq-msg-name { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
-.wlq-msg-preview {
-  font-size: 13px; color: var(--wlq-sub);
+.wlq_msg-list { padding: 0 14px; }
+.wlq_msg-item { display: flex; align-items: center; gap: 12px; padding: 14px 4px; transition: background .2s; }
+.wlq_msg-item:active { background: #1a1a1a; }
+.wlq_msg-avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.wlq_msg-body { flex: 1; min-width: 0; }
+.wlq_msg-name { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.wlq_msg-preview {
+  font-size: 13px; color: var(--wlq_sub);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.wlq-msg-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
-.wlq-msg-time { font-size: 11px; color: var(--wlq-sub); }
-.wlq-msg-red-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--wlq-red); }
+.wlq_msg-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.wlq_msg-time { font-size: 11px; color: var(--wlq_sub); }
+.wlq_msg-red-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--wlq_red); }
 
 /* 通知提示条 */
-.wlq-notice-bar {
-  position: fixed; bottom: calc(var(--wlq-tabbar-h) + 8px); left: 50%;
+.wlq_notice-bar {
+  position: fixed; bottom: calc(var(--wlq_tabbar-h) + 8px); left: 50%;
   transform: translateX(-50%); width: calc(100% - 24px); max-width: 456px;
   background: #161616; border-radius: 12px; padding: 12px 14px;
   display: flex; align-items: center; gap: 10px; font-size: 13px; z-index: 99;
-  animation: wlqSlideUp .4s ease;      /* animation 动画：底部滑入 */
+  animation: wlq_slide_up .4s ease;      /* animation 动画：底部滑入 */
 }
-@keyframes wlqSlideUp { from { transform: translateX(-50%) translateY(30px); opacity: 0; } to { transform: translateX(-50%); opacity: 1; } }
-.wlq-notice-bar svg { width: 18px; height: 18px; stroke: #f5b940; fill: none; stroke-width: 1.8; flex-shrink: 0; }
-.wlq-notice-open { color: var(--wlq-red); font-weight: 600; margin-left: auto; }
-.wlq-notice-close { color: var(--wlq-sub); padding: 0 4px; }
+@keyframes wlq_slide_up { from { transform: translateX(-50%) translateY(30px); opacity: 0; } to { transform: translateX(-50%); opacity: 1; } }
+.wlq_notice-bar svg { width: 18px; height: 18px; stroke: #f5b940; fill: none; stroke-width: 1.8; flex-shrink: 0; }
+.wlq_notice-open { color: var(--wlq_red); font-weight: 600; margin-left: auto; }
+.wlq_notice-close { color: var(--wlq_sub); padding: 0 4px; }

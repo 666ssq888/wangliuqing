@@ -1,55 +1,58 @@
 <!DOCTYPE html>
+<!--
+  姓名：wlq | 学号：24002120127
+  时间：2026-12-11 | 大模型：GLM-5.3-Flash
+-->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- 笔记详情页：仿小红书完整网站（轮播图+评论）
-       作者：王柳晴(wlq)  学号：24002120127  时间：2026-12-06 -->
+  <!-- 笔记详情页：仿小红书完整网站（轮播图+评论） -->
   <title>笔记详情 - 仿小红书</title>
   <link rel="stylesheet" href="css/wlq-global.css">
   <link rel="stylesheet" href="css/wlq-detail.css">
 </head>
-<body class="wlq-page">
+<body class="wlq_page">
 
-  <nav class="wlq-nav">
-    <div class="wlq-nav-actions">
+  <nav class="wlq_nav">
+    <div class="wlq_nav-actions">
       <svg viewBox="0 0 24 24" onclick="history.back()"><path d="M15 5l-7 7 7 7" stroke-linecap="round"/></svg>
     </div>
-    <span class="wlq-nav-title">笔记详情</span>
-    <div class="wlq-nav-actions">
-      <svg viewBox="0 0 24 24" onclick="wlqToast('分享')"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v13M7 8l5-5 5 5"/></svg>
+    <span class="wlq_nav-title">笔记详情</span>
+    <div class="wlq_nav-actions">
+      <svg viewBox="0 0 24 24" onclick="wlq_toast('分享')"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v13M7 8l5-5 5 5"/></svg>
     </div>
   </nav>
 
   <!-- 轮播图（JS轮播：自动播放+手势切换+指示点） -->
-  <section class="wlq-carousel" id="wlq-carousel">
-    <div class="wlq-carousel-track" id="wlq-carousel-track"></div>
-    <div class="wlq-carousel-dots" id="wlq-carousel-dots"></div>
+  <section class="wlq_carousel" id="wlq_carousel">
+    <div class="wlq_carousel-track" id="wlq_carousel-track"></div>
+    <div class="wlq_carousel-dots" id="wlq_carousel-dots"></div>
   </section>
 
   <!-- 笔记信息（接口数据驱动） -->
-  <main id="wlq-detail"></main>
+  <main id="wlq_detail"></main>
 
   <!-- 评论区 -->
-  <section class="wlq-comments">
-    <h4>共 <span id="wlq-cmt-count">0</span> 条评论</h4>
-    <div id="wlq-cmt-list"></div>
-    <div class="wlq-cmt-input">
-      <input type="text" id="wlq-cmt-text" placeholder="说点什么...">
-      <button id="wlq-cmt-send">发送</button>
+  <section class="wlq_comments">
+    <h4>共 <span id="wlq_cmt-count">0</span> 条评论</h4>
+    <div id="wlq_cmt-list"></div>
+    <div class="wlq_cmt-input">
+      <input type="text" id="wlq_cmt-text" placeholder="说点什么...">
+      <button id="wlq_cmt-send">发送</button>
     </div>
   </section>
 
   <!-- 底部操作栏 -->
-  <nav class="wlq-detail-bar">
-    <span class="wlq-bar-btn" id="wlq-btn-like">♡ 点赞</span>
-    <span class="wlq-bar-btn" id="wlq-btn-collect">☆ 收藏</span>
-    <span class="wlq-bar-btn" onclick="wlqToast('评论')">💬 评论</span>
-    <span class="wlq-bar-btn" onclick="wlqToast('转发')">↗ 转发</span>
+  <nav class="wlq_detail-bar">
+    <span class="wlq_bar-btn" id="wlq_btn-like">♡ 点赞</span>
+    <span class="wlq_bar-btn" id="wlq_btn-collect">☆ 收藏</span>
+    <span class="wlq_bar-btn" onclick="wlq_toast('评论')">💬 评论</span>
+    <span class="wlq_bar-btn" onclick="wlq_toast('转发')">↗ 转发</span>
   </nav>
 
   <script src="js/wlq-api.js"></script>
   <script src="js/wlq-detail.js"></script>
-  <script>wlqRenderBacktop();</script>
+  <script>wlq_render_backtop();</script>
 </body>
 </html>

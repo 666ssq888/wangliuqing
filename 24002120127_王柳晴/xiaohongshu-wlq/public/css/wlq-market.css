@@ -1,70 +1,70 @@
-/* =========================================================
-   市集页样式 wlq-market.css
-   作者：王柳晴(wlq)  学号：24002120127  时间：2026-12-06
-   ========================================================= */
+/*
+  姓名：wlq | 学号：24002120127
+  时间：2026-12-11 | 大模型：GLM-5.3-Flash
+*/
 
 /* ---------- 搜索栏 ---------- */
-.wlq-search-bar {
+.wlq_search-bar {
   position: sticky; top: 0; z-index: 90;
   padding: 10px 14px; background: rgba(12,12,12,.95);
   display: flex; align-items: center; gap: 10px;
 }
-.wlq-search-input {
-  flex: 1; height: 36px; background: var(--wlq-card2); border-radius: 18px;
+.wlq_search-input {
+  flex: 1; height: 36px; background: var(--wlq_card2); border-radius: 18px;
   display: flex; align-items: center; padding: 0 12px;
 }
-.wlq-search-input input { flex: 1; font-size: 13px; color: var(--wlq-text); }
-.wlq-search-input input::placeholder { color: var(--wlq-sub); }
-.wlq-search-input svg { width: 18px; height: 18px; stroke: #fff; fill: none; stroke-width: 1.6; }
-.wlq-search-btn { color: #fff; font-size: 15px; font-weight: 600; }
+.wlq_search-input input { flex: 1; font-size: 13px; color: var(--wlq_text); }
+.wlq_search-input input::placeholder { color: var(--wlq_sub); }
+.wlq_search-input svg { width: 18px; height: 18px; stroke: #fff; fill: none; stroke-width: 1.6; }
+.wlq_search-btn { color: #fff; font-size: 15px; font-weight: 600; }
 
 /* ---------- 商品频道行 ---------- */
-.wlq-goods-channel {
+.wlq_goods-channel {
   display: flex; align-items: center; gap: 16px;
-  padding: 8px 16px; font-size: 14px; color: var(--wlq-sub);
+  padding: 8px 16px; font-size: 14px; color: var(--wlq_sub);
   white-space: nowrap; overflow-x: auto; scrollbar-width: none;
 }
-.wlq-goods-channel::-webkit-scrollbar { display: none; }
-.wlq-goods-channel span { cursor: pointer; transition: color .2s; }
-.wlq-goods-channel .wlq-on { color: #fff; font-weight: 700; font-size: 16px; }
+.wlq_goods-channel::-webkit-scrollbar { display: none; }
+.wlq_goods-channel span { cursor: pointer; transition: color .2s; }
+.wlq_goods-channel .wlq_on { color: #fff; font-weight: 700; font-size: 16px; }
 
 /* ---------- 图标入口区（两行五列） ---------- */
-.wlq-entry-grid {
+.wlq_entry-grid {
   display: grid; grid-template-columns: repeat(5, 1fr);
   gap: 14px 6px; padding: 6px 12px 16px;
 }
-.wlq-entry { text-align: center; animation: wlqEntryIn .35s ease backwards; }
-.wlq-entry img {
+.wlq_entry { text-align: center; animation: wlq_entry_in .35s ease backwards; }
+.wlq_entry img {
   width: 48px; height: 48px; border-radius: 14px; margin: 0 auto 6px;
   object-fit: cover; transition: transform .2s;
 }
-.wlq-entry:active img { transform: scale(.88); }
-.wlq-entry figcaption { font-size: 11px; color: #ddd; }
-@keyframes wlqEntryIn { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: scale(1); } }
+.wlq_entry:active img { transform: scale(.88); }
+.wlq_entry figcaption { font-size: 11px; color: #ddd; }
+@keyframes wlq_entry_in { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: scale(1); } }
 
 /* ---------- 商品瀑布流 ---------- */
-.wlq-goods-flow { display: flex; gap: 8px; padding: 0 10px; }
-.wlq-goods-col { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.wlq_goods-flow { display: flex; gap: 8px; padding: 0 10px; }
+.wlq_goods-col { flex: 1; display: flex; flex-direction: column; gap: 8px; }
 
-.wlq-goods-card {
-  background: var(--wlq-card); border-radius: 10px; overflow: hidden;
-  cursor: pointer; animation: wlqCardIn .4s ease backwards;
+.wlq_goods-card {
+  background: var(--wlq_card); border-radius: 10px; overflow: hidden;
+  cursor: pointer; animation: wlq_card_in .4s ease backwards;
   transition: transform .18s;
 }
-.wlq-goods-card:active { transform: scale(.97); }
-.wlq-goods-card img { width: 100%; }
+.wlq_goods-card:active { transform: scale(.97); }
+.wlq_goods-card img { width: 100%; }
 
-.wlq-goods-info { padding: 8px 10px; }
-.wlq-goods-comment {
-  font-size: 12px; color: var(--wlq-sub); margin-bottom: 4px;
+.wlq_goods-info { padding: 8px 10px; }
+.wlq_goods-comment {
+  font-size: 12px; color: var(--wlq_sub); margin-bottom: 4px;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.wlq-goods-title { font-size: 14px; line-height: 1.4; margin-bottom: 6px; }
-.wlq-goods-tags { display: flex; gap: 6px; margin-bottom: 6px; }
-.wlq-goods-tags span {
-  font-size: 11px; color: var(--wlq-red);
+.wlq_goods-title { font-size: 14px; line-height: 1.4; margin-bottom: 6px; }
+.wlq_goods-tags { display: flex; gap: 6px; margin-bottom: 6px; }
+.wlq_goods-tags span {
+  font-size: 11px; color: var(--wlq_red);
   background: rgba(255,36,66,.12); border-radius: 4px; padding: 2px 5px;
 }
-.wlq-goods-price { display: flex; align-items: baseline; gap: 6px; }
-.wlq-price-final { color: #fff; font-size: 14px; font-weight: 700; }
-.wlq-sold { font-size: 11px; color: var(--wlq-sub); margin-left: auto; }
+.wlq_goods-price { display: flex; align-items: baseline; gap: 6px; }
+.wlq_price-final { color: #fff; font-size: 14px; font-weight: 700; }
+.wlq_sold { font-size: 11px; color: var(--wlq_sub); margin-left: auto; }

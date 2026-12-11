@@ -1,18 +1,17 @@
 /**
- * ============================================================
+ * 姓名：wlq | 学号：24002120127
+ * 时间：2026-12-11 | 大模型：GLM-5.3-Flash
  * 文件名：wlq-ai.js  LLM 大模型调用模块
- * 作者：王柳晴(wlq)  学号：24002120127  时间：2026-12-06
  * 说明：
  *  调用目的：在「发布笔记」页为用户提供"AI 生成笔记标题和文案"能力，
  *            用户输入主题关键词（如"冬日穿搭"），返回小红书风格文案。
  *  实现方式：服务端调用七牛云 OpenAI 兼容接口（chat/completions），
  *            Key 配置在 server/wlq-config.js，不暴露到前端。
  *  使用效果：见 agents.md「LLM 调用说明」章节及实际运行截图。
- * ============================================================
  */
 const config = require('./wlq-config');
 
-async function wlqAIGenerateCaption(topic, type = 'note') {
+async function wlq_ai_generate_caption(topic, type = 'note') {
   const { baseUrl, apiKey, model, timeoutMs } = config.llm;
   if (!apiKey || apiKey.startsWith('在此填入')) {
     throw new Error('尚未配置 LLM API Key，请在 server/wlq-config.js 中填入七牛云 Key');
@@ -54,4 +53,4 @@ async function wlqAIGenerateCaption(topic, type = 'note') {
   }
 }
 
-module.exports = { wlqAIGenerateCaption };
+module.exports = { wlq_ai_generate_caption };

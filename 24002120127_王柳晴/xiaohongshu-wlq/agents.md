@@ -1,5 +1,6 @@
 # 仿小红书完整网站 · 项目说明（agents.md）
 
+> 时间：2026-12-11 | 大模型：GLM-5.3-Flash
 > 作者：王柳晴(wlq)　学号：24002120127　时间：2026-12-06
 > 课程：高级网页设计　选题：模仿小红书APP
 
@@ -8,7 +9,7 @@
 ```bash
 npm install      # 首次安装 express
 npm start        # 启动 Node 服务器（真实后端 + 真实数据库）
-# 浏览器打开 http://localhost:3000/index.html
+# 浏览器打开 http://localhost:8127/index.html
 ```
 
 - 后端：**路径A** —— Node.js + Express + **SQLite**（Node 24 内置 `node:sqlite`，真实数据库文件 `data/wlq.db`，首次启动自动建表并写入种子数据）
@@ -71,7 +72,7 @@ npm start        # 启动 Node 服务器（真实后端 + 真实数据库）
 
 1. **密码加密存储**：Node 内置 `crypto.scrypt` + 16字节随机盐（`salt:hash` 格式入库）
 2. **图形验证码**：服务端随机生成 4 位字符并绘制 SVG（干扰线/随机旋转配色），5 分钟有效期
-3. 登录态保持：HttpOnly Cookie token + 服务端 sessions 表，7 天有效；未登录访问后台接口统一 401 拦截
+3. 登录态保持：HttpOnly Cookie token + 服务端 wlq_sessions 表，7 天有效；未登录访问后台接口统一 401 拦截
 
 ## 六、LLM 调用说明（七牛云）
 
@@ -82,7 +83,7 @@ npm start        # 启动 Node 服务器（真实后端 + 真实数据库）
 
 ## 七、规范与资源
 
-- 命名规范：类名/变量/函数/表名统一 `wlq` 前缀（如 `wlq_notes` 表、`wlqApi()`、`.wlq-tabbar`）
+- 命名规范：CSS 类名、JS 变量/函数名、数据库表名及字段名一律 `wlq_` 前缀（如 `wlq_notes` 表、`wlq_title` 字段、`wlq_api()`、`.wlq_tabbar`）
 - 所有文件头注释含 姓名 wlq、学号 24002120127、时间
 - 图片全部为本地文件（`public/assets/img/`，生成式原创图片），图标为本地内联 SVG，字体使用系统字体栈；**无 CDN、无外链图片、无文字截图充当页面图**
 - 统一响应格式、统一请求封装（public/js/wlq-api.js）

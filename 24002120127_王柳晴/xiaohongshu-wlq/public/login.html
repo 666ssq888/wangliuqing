@@ -1,37 +1,40 @@
 <!DOCTYPE html>
+<!--
+  姓名：wlq | 学号：24002120127
+  时间：2026-12-11 | 大模型：GLM-5.3-Flash
+-->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- 登录页：仿小红书完整网站（scrypt加密+会话保持）
-       作者：王柳晴(wlq)  学号：24002120127  时间：2026-12-06 -->
+  <!-- 登录页：仿小红书完整网站（scrypt加密+会话保持） -->
   <title>登录 - 仿小红书</title>
   <link rel="stylesheet" href="css/wlq-global.css">
   <link rel="stylesheet" href="css/wlq-auth.css">
 </head>
-<body class="wlq-auth-page">
+<body class="wlq_auth-page">
 
-  <div class="wlq-auth-card">
+  <div class="wlq_auth-card">
     <h2>登录</h2>
-    <p class="wlq-sub-text">登录后可发布笔记、查看个人主页</p>
+    <p class="wlq_sub-text">登录后可发布笔记、查看个人主页</p>
 
     <!-- 登录表单（JS效果：表单校验） -->
-    <form id="wlq-login-form" novalidate>
+    <form id="wlq_login-form" novalidate>
       <label>
         <span>用户名</span>
         <input name="username" type="text" placeholder="请输入用户名（演示：wlq01）" autocomplete="username">
-        <em class="wlq-err"></em>
+        <em class="wlq_err"></em>
       </label>
       <label>
         <span>密码</span>
         <input name="password" type="password" placeholder="请输入密码（演示：123456）" autocomplete="current-password">
-        <em class="wlq-err"></em>
+        <em class="wlq_err"></em>
       </label>
-      <button type="submit" class="wlq-auth-btn">登录</button>
+      <button type="submit" class="wlq_auth-btn">登录</button>
     </form>
 
-    <p class="wlq-auth-switch">还没有账号？<a href="register.html">去注册</a></p>
-    <p class="wlq-auth-tip">密码使用 scrypt 加盐加密存储，登录态 7 天有效（HttpOnly Cookie + 服务端 Session）</p>
+    <p class="wlq_auth-switch">还没有账号？<a href="register.html">去注册</a></p>
+    <p class="wlq_auth-tip">密码使用 scrypt 加盐加密存储，登录态 7 天有效（HttpOnly Cookie + 服务端 Session）</p>
   </div>
 
   <script src="js/wlq-api.js"></script>

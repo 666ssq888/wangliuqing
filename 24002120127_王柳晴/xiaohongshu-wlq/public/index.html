@@ -1,42 +1,45 @@
 <!DOCTYPE html>
+<!--
+  姓名：wlq | 学号：24002120127
+  时间：2026-12-11 | 大模型：GLM-5.3-Flash
+-->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- 首页（默认发现）：仿小红书完整网站
-       作者：王柳晴(wlq)  学号：24002120127  时间：2026-12-06 -->
+  <!-- 首页（默认发现）：仿小红书完整网站 -->
   <title>首页 - 仿小红书</title>
   <link rel="stylesheet" href="css/wlq-global.css">
   <link rel="stylesheet" href="css/wlq-feed.css">
 </head>
-<body class="wlq-page">
+<body class="wlq_page">
 
   <!-- ===== 页头：菜单 + 关注/发现/同城 + 搜索 ===== -->
-  <header class="wlq-home-header">
-    <nav class="wlq-home-nav">
-      <svg viewBox="0 0 24 24" id="wlq-menu-btn"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
-      <div class="wlq-city-tabs">
+  <header class="wlq_home-header">
+    <nav class="wlq_home-nav">
+      <svg viewBox="0 0 24 24" id="wlq_menu-btn"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
+      <div class="wlq_city-tabs">
         <a href="follow.html">关注</a>
-        <a href="index.html" class="wlq-on">发现</a>
+        <a href="index.html" class="wlq_on">发现</a>
         <a href="local.html">同城</a>
       </div>
-      <svg viewBox="0 0 24 24" id="wlq-search-toggle"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 24 24" id="wlq_search-toggle"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21" stroke-linecap="round"/></svg>
     </nav>
 
     <!-- 下拉搜索框（搜索过滤 + 历史记录） -->
-    <div class="wlq-search-drop" id="wlq-search-drop">
+    <div class="wlq_search-drop" id="wlq_search-drop">
       <input type="search" placeholder="搜索笔记 / 关键词">
       <button>搜索</button>
     </div>
 
     <!-- 频道行（tab选项卡） -->
-    <div class="wlq-channel-row" id="wlq-channel-row"></div>
+    <div class="wlq_channel-row" id="wlq_channel-row"></div>
   </header>
 
   <!-- ===== 主体：瀑布流（接口数据驱动） ===== -->
-  <main class="wlq-waterfall">
-    <div class="wlq-column"></div>
-    <div class="wlq-column"></div>
+  <main class="wlq_waterfall">
+    <div class="wlq_column"></div>
+    <div class="wlq_column"></div>
   </main>
 
   <script>window.WLQ_FEED = { tab: '发现', channels: ['推荐', 'RED', '直播', '短剧', '读书', '穿搭'] };</script>
@@ -44,10 +47,10 @@
   <script src="js/wlq-feed.js"></script>
   <script>
     // 页头菜单：打开左拉抽屉；公共组件挂载
-    document.getElementById('wlq-menu-btn').onclick = wlqOpenDrawer;
-    wlqRenderTabbar('index');
-    wlqRenderDrawer();
-    wlqRenderBacktop();
+    document.getElementById('wlq_menu-btn').onclick = wlq_open_drawer;
+    wlq_render_tabbar('index');
+    wlq_render_drawer();
+    wlq_render_backtop();
   </script>
 </body>
 </html>
