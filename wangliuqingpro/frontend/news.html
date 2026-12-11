@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!--
+  姓名：wlq | 学号：24002120127
+  时间：2026-11-20 | 大模型：GLM-5.3-Flash
+  说明：科技新闻列表页。页面顶部显示当前调用的接口地址，下方 fetch /api/news 展示新闻列表。
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>科技新闻 - wlq</title>
+  <link rel="stylesheet" href="css/wlq_style.css">
+  <link rel="stylesheet" href="css/wlq_news.css">
+</head>
+<body>
+  <canvas id="wlq_canvas"></canvas>
+
+  <main class="wlq_container">
+    <header class="wlq_hero wlq_hero_small">
+      <h1 class="wlq_title wlq_title_small">科技新闻</h1>
+      <p class="wlq_author">
+        <span class="wlq_name">姓名：wlq</span>
+        <span class="wlq_split">|</span>
+        <span class="wlq_sid">学号：24002120127</span>
+      </p>
+    </header>
+
+    <!-- 当前调用的接口地址 -->
+    <section class="wlq_api_bar">
+      <span class="wlq_api_label">当前接口：</span>
+      <code id="wlq_api_url">加载中...</code>
+    </section>
+
+    <!-- 新闻列表 -->
+    <section class="wlq_nav">
+      <h2 class="wlq_nav_title">最新消息（按发布时间倒序）</h2>
+      <ul id="wlq_news_list" class="wlq_news_list">
+        <li class="wlq_news_loading">正在加载新闻...</li>
+      </ul>
+      <p class="wlq_back"><a class="wlq_nav_link wlq_back_link" href="index.html">← 返回首页</a></p>
+    </section>
+  </main>
+
+  <script src="js/wlq_index.js"></script>
+  <script src="js/wlq_news.js"></script>
+</body>
+</html>

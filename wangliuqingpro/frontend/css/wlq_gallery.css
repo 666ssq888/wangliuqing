@@ -1,0 +1,128 @@
+/**
+ * 姓名：wlq | 学号：24002120127
+ * 时间：2026-11-20 | 大模型：GLM-5.3-Flash
+ * 说明：图文列表页样式。网格布局上图下文卡片，含破图占位色块与手机端适配。
+ */
+
+/* 接口地址展示条（与 news 页一致的样式） */
+.wlq_api_bar {
+  padding: 14px 20px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px dashed rgba(126, 232, 250, 0.5);
+  font-size: 15px;
+  color: #cfe3ff;
+  word-break: break-all;
+}
+
+.wlq_api_label {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.wlq_api_bar code {
+  color: #7ee8fa;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 14px;
+}
+
+.wlq_gallery_container {
+  max-width: 960px;
+}
+
+/* ========== 图文网格 ========== */
+.wlq_grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 默认两列 */
+  gap: 20px;
+}
+
+.wlq_card {
+  display: flex;
+  flex-direction: column; /* 上图下文 */
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.wlq_card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(126, 232, 250, 0.45);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+/* 图片容器：自带占位渐变底色，图片加载失败时露出 */
+.wlq_card_img_wrap {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(135deg, #24404d 0%, #3a6073 60%, #4d7a8f 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wlq_card_img_wrap .wlq_img_placeholder {
+  font-size: 40px;
+  color: rgba(255, 255, 255, 0.35);
+  letter-spacing: 6px;
+}
+
+.wlq_card_img_wrap img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 卡片文字区 */
+.wlq_card_body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.wlq_card_title {
+  font-size: 17px;
+  color: #eaf2ff;
+  line-height: 1.5;
+}
+
+.wlq_card_desc {
+  font-size: 14px;
+  color: rgba(234, 242, 255, 0.72);
+  line-height: 1.7;
+  flex: 1;
+}
+
+.wlq_card_meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.wlq_card_category {
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: rgba(126, 232, 250, 0.15);
+  border: 1px solid rgba(126, 232, 250, 0.4);
+  color: #aef1ff;
+}
+
+/* ========== 手机端适配 ========== */
+@media (max-width: 760px) {
+  .wlq_grid {
+    grid-template-columns: 1fr; /* 手机单列 */
+    gap: 16px;
+  }
+
+  .wlq_container {
+    padding: 40px 16px 32px;
+  }
+}

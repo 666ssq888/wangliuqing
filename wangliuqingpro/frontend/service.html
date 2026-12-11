@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<!--
+  姓名：wlq | 学号：24002120127
+  时间：2026-11-25 | 大模型：DeepSeek-V4.1-Flash
+  说明：在线客服页。常见问题快捷提问 + 对话输入，POST /api/service 由后端代理调用七牛云 AI。
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>在线客服 - wlq</title>
+  <link rel="stylesheet" href="css/wlq_style.css">
+  <link rel="stylesheet" href="css/wlq_service.css">
+</head>
+<body>
+  <canvas id="wlq_canvas"></canvas>
+
+  <main class="wlq_container wlq_service_container">
+    <header class="wlq_hero wlq_hero_small">
+      <h1 class="wlq_title wlq_title_small">在线客服</h1>
+      <p class="wlq_subtitle">
+        <span class="wlq_badge" id="wlq_cs_provider_badge">七牛</span>
+        <span class="wlq_badge wlq_badge_gold" id="wlq_service_model_badge">qiniu/conatus-free</span>
+      </p>
+      <p class="wlq_author">
+        <span class="wlq_name">姓名：wlq</span>
+        <span class="wlq_split">|</span>
+        <span class="wlq_sid">学号：24002120127</span>
+      </p>
+    </header>
+
+    <!-- 当前调用的接口地址 -->
+    <section class="wlq_api_bar">
+      <span class="wlq_api_label">当前接口：</span>
+      <code id="wlq_api_url">加载中...</code>
+    </section>
+
+    <!-- AI 服务商切换 -->
+    <section class="wlq_provider_bar">
+      <label class="wlq_provider_label" for="wlq_cs_provider">AI 服务商：</label>
+      <select id="wlq_cs_provider" class="wlq_provider_select">
+        <option value="qiniu">七牛</option>
+        <option value="siliconflow">硅基流动</option>
+      </select>
+      <span class="wlq_provider_model" id="wlq_cs_provider_model">模型：--</span>
+    </section>
+
+    <!-- 客服窗口 -->
+    <section class="wlq_cs_panel">
+      <div class="wlq_cs_head">
+        <span class="wlq_cs_avatar">七</span>
+        <div class="wlq_cs_head_text">
+          <p class="wlq_cs_name">客服 小七 <i class="wlq_cs_dot"></i></p>
+          <p class="wlq_cs_sub" id="wlq_cs_model">服务时间 9:00-21:00 · 模型：qiniu/conatus-free</p>
+        </div>
+        <button type="button" class="wlq_cs_clear" id="wlq_cs_clear">清空会话</button>
+      </div>
+
+      <!-- 常见问题快捷入口 -->
+      <div class="wlq_cs_quick" id="wlq_cs_quick">
+        <span class="wlq_cs_quick_label">常见问题：</span>
+        <button type="button" class="wlq_cs_chip">怎么发布闲置商品？</button>
+        <button type="button" class="wlq_cs_chip">面交交易怎么保障安全？</button>
+        <button type="button" class="wlq_cs_chip">买家申请退款怎么办？</button>
+        <button type="button" class="wlq_cs_chip">发布商品要收费吗？</button>
+        <button type="button" class="wlq_cs_chip">遇到违规商品怎么举报？</button>
+      </div>
+
+      <div class="wlq_cs_list" id="wlq_cs_list">
+        <div class="wlq_cs_msg wlq_cs_msg_agent">
+          <span class="wlq_cs_msg_avatar">七</span>
+          <div class="wlq_cs_msg_main">
+            <div class="wlq_cs_bubble">您好，我是校园二手交易平台客服小七，很高兴为您服务。您可以点击上方的常见问题，也可以直接描述您遇到的问题。</div>
+            <span class="wlq_cs_time">刚刚</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="wlq_cs_input_area">
+        <textarea id="wlq_cs_input" class="wlq_cs_input" rows="1"
+          placeholder="请描述您的问题，Enter 发送，Shift + Enter 换行"></textarea>
+        <button type="button" class="wlq_cs_send" id="wlq_cs_send">发送</button>
+      </div>
+      <p class="wlq_cs_tip">Enter 发送 · Shift + Enter 换行 · 回复由七牛云 AI 生成，重要事项请以人工客服答复为准</p>
+    </section>
+
+    <p class="wlq_back"><a class="wlq_nav_link wlq_back_link" href="index.html">← 返回首页</a></p>
+  </main>
+
+  <script src="js/wlq_index.js"></script>
+  <script src="js/wlq_service.js"></script>
+</body>
+</html>

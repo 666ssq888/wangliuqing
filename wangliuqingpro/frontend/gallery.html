@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!--
+  姓名：wlq | 学号：24002120127
+  时间：2026-11-20 | 大模型：GLM-5.3-Flash
+  说明：图文列表页。顶部显示接口地址，网格布局展示"上图下文"卡片，图片加载失败显示占位色块。
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>图文列表 - wlq</title>
+  <link rel="stylesheet" href="css/wlq_style.css">
+  <link rel="stylesheet" href="css/wlq_gallery.css">
+</head>
+<body>
+  <canvas id="wlq_canvas"></canvas>
+
+  <main class="wlq_container wlq_gallery_container">
+    <header class="wlq_hero wlq_hero_small">
+      <h1 class="wlq_title wlq_title_small">图文列表</h1>
+      <p class="wlq_author">
+        <span class="wlq_name">姓名：wlq</span>
+        <span class="wlq_split">|</span>
+        <span class="wlq_sid">学号：24002120127</span>
+      </p>
+    </header>
+
+    <!-- 当前调用的接口地址 -->
+    <section class="wlq_api_bar">
+      <span class="wlq_api_label">当前接口：</span>
+      <code id="wlq_api_url">加载中...</code>
+    </section>
+
+    <!-- 图文网格：上图下文卡片 -->
+    <section class="wlq_nav">
+      <h2 class="wlq_nav_title">精选图集</h2>
+      <div id="wlq_gallery_grid" class="wlq_grid">
+        <p class="wlq_news_loading">正在加载图文数据...</p>
+      </div>
+      <p class="wlq_back"><a class="wlq_nav_link wlq_back_link" href="index.html">← 返回首页</a></p>
+    </section>
+  </main>
+
+  <script src="js/wlq_index.js"></script>
+  <script src="js/wlq_gallery.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!--
+  姓名：wlq | 学号：24002120127
+  时间：2026-11-25 | 大模型：DeepSeek-V4.1-Flash
+  说明：中华美食街在线客服页。前端收集对话内容，POST /api/chat 由后端代理调用硅基流动大模型接口，
+       客服只回答营业时间、招牌菜、配送范围三类问题，其余引导留言。
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中华美食街在线客服 - wlq</title>
+  <link rel="stylesheet" href="css/wlq_style.css">
+  <link rel="stylesheet" href="css/wlq_chat.css">
+</head>
+<body>
+  <canvas id="wlq_canvas"></canvas>
+
+  <main class="wlq_container wlq_chat_container">
+    <header class="wlq_hero wlq_hero_small">
+      <h1 class="wlq_title wlq_title_small">中华美食街在线客服</h1>
+      <p class="wlq_subtitle">
+        <span class="wlq_badge" id="wlq_provider_badge">硅基流动</span>
+        <span class="wlq_badge wlq_badge_gold" id="wlq_model_badge">deepseek-ai/DeepSeek-V4-Flash</span>
+      </p>
+      <p class="wlq_author">
+        <span class="wlq_name">姓名：wlq</span>
+        <span class="wlq_split">|</span>
+        <span class="wlq_sid">学号：24002120127</span>
+      </p>
+    </header>
+
+    <!-- 当前调用的接口地址 -->
+    <section class="wlq_api_bar">
+      <span class="wlq_api_label">当前接口：</span>
+      <code id="wlq_api_url">加载中...</code>
+    </section>
+
+    <!-- AI 服务商切换 -->
+    <section class="wlq_provider_bar">
+      <label class="wlq_provider_label" for="wlq_provider">AI 服务商：</label>
+      <select id="wlq_provider" class="wlq_provider_select">
+        <option value="siliconflow">硅基流动</option>
+        <option value="qiniu">七牛</option>
+      </select>
+      <span class="wlq_provider_model" id="wlq_provider_model">模型：--</span>
+    </section>
+
+    <!-- 聊天面板 -->
+    <section class="wlq_chat_panel">
+      <div class="wlq_chat_head">
+        <span class="wlq_chat_status"><i class="wlq_chat_dot"></i>客服小味 · 在线</span>
+        <span class="wlq_chat_model" id="wlq_chat_model">模型：deepseek-ai/DeepSeek-V4-Flash</span>
+        <button type="button" class="wlq_chat_clear" id="wlq_chat_clear">清空对话</button>
+      </div>
+
+      <div class="wlq_chat_list" id="wlq_chat_list">
+        <div class="wlq_msg wlq_msg_ai">
+          <span class="wlq_msg_avatar">味</span>
+          <div class="wlq_msg_bubble">您好，我是中华美食街客服小味。我只解答三类问题：营业时间、招牌菜、配送范围。其他问题建议您在留言板留下联系方式，我们会尽快回复您～</div>
+        </div>
+      </div>
+
+      <div class="wlq_chat_input_area">
+        <textarea id="wlq_chat_input" class="wlq_chat_input" rows="1"
+          placeholder="可咨询营业时间、招牌菜、配送范围，Enter 发送，Shift + Enter 换行"></textarea>
+        <button type="button" class="wlq_chat_send" id="wlq_chat_send">发送</button>
+      </div>
+      <p class="wlq_chat_tip">仅解答营业时间 · 招牌菜 · 配送范围 · 其他问题请留言，回复由硅基流动大模型生成</p>
+    </section>
+
+    <p class="wlq_back"><a class="wlq_nav_link wlq_back_link" href="index.html">← 返回首页</a></p>
+  </main>
+
+  <script src="js/wlq_index.js"></script>
+  <script src="js/wlq_chat.js"></script>
+</body>
+</html>

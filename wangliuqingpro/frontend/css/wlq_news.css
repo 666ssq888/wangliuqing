@@ -1,0 +1,89 @@
+/**
+ * 姓名：wlq | 学号：24002120127
+ * 时间：2026-11-20 | 大模型：GLM-5.3-Flash
+ * 说明：新闻列表页样式（配合公共 wlq_style.css 使用）。
+ */
+
+/* 接口地址展示条 */
+.wlq_api_bar {
+  padding: 14px 20px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px dashed rgba(126, 232, 250, 0.5);
+  font-size: 15px;
+  color: #cfe3ff;
+  word-break: break-all;
+}
+
+.wlq_api_label {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.wlq_api_bar code {
+  color: #7ee8fa;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 14px;
+}
+
+/* 新闻列表 */
+.wlq_news_list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.wlq_news_item {
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.wlq_news_item:hover {
+  transform: translateY(-3px);
+  border-color: rgba(126, 232, 250, 0.45);
+}
+
+.wlq_news_title {
+  font-size: 18px;
+  color: #eaf2ff;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+
+.wlq_news_summary {
+  font-size: 14px;
+  color: rgba(234, 242, 255, 0.75);
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+
+.wlq_news_meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.wlq_news_source {
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: rgba(126, 232, 250, 0.15);
+  border: 1px solid rgba(126, 232, 250, 0.4);
+  color: #aef1ff;
+}
+
+/* 加载中 / 出错提示 */
+.wlq_news_loading,
+.wlq_news_error {
+  padding: 24px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.wlq_news_error {
+  color: #ff9d9d;
+}

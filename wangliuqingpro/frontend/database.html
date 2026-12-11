@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!--
+  姓名：wlq | 学号：24002120127
+  时间：2026-11-20 | 大模型：GLM-5.3-Flash
+  说明：数据库连接测试页。输入用户名密码，调用 POST /api/db-test 测试 MySQL 连接。
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据库连接测试 - wlq</title>
+  <link rel="stylesheet" href="css/wlq_style.css">
+  <link rel="stylesheet" href="css/wlq_database.css">
+</head>
+<body>
+  <canvas id="wlq_canvas"></canvas>
+
+  <main class="wlq_container">
+    <header class="wlq_hero wlq_hero_small">
+      <h1 class="wlq_title wlq_title_small">数据库连接测试</h1>
+      <p class="wlq_author">
+        <span class="wlq_name">姓名：wlq</span>
+        <span class="wlq_split">|</span>
+        <span class="wlq_sid">学号：24002120127</span>
+      </p>
+    </header>
+
+    <!-- 连接测试表单 -->
+    <section class="wlq_nav">
+      <h2 class="wlq_nav_title">连接参数</h2>
+      <form id="wlq_dbForm" class="wlq_form">
+        <label class="wlq_form_label" for="wlq_user">用户名</label>
+        <input class="wlq_form_input" type="text" id="wlq_user" name="wlq_user"
+               value="root" autocomplete="username">
+
+        <label class="wlq_form_label" for="wlq_password">密码</label>
+        <input class="wlq_form_input" type="password" id="wlq_password" name="wlq_password"
+               value="Root@123456" autocomplete="current-password">
+
+        <button class="wlq_btn" type="submit" id="wlq_testBtn">测试连接</button>
+      </form>
+
+      <!-- 结果显示区：成功绿色 / 失败红色 -->
+      <div id="wlq_result" class="wlq_result" hidden></div>
+
+      <p class="wlq_back"><a class="wlq_nav_link wlq_back_link" href="index.html">← 返回首页</a></p>
+    </section>
+  </main>
+
+  <script src="js/wlq_index.js"></script>
+  <script src="js/wlq_database.js"></script>
+</body>
+</html>

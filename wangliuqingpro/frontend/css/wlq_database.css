@@ -1,0 +1,103 @@
+/**
+ * 姓名：wlq | 学号：24002120127
+ * 时间：2026-11-20 | 大模型：GLM-5.3-Flash
+ * 说明：数据库连接测试页样式（配合公共 wlq_style.css 使用）。
+ */
+
+/* 顶栏缩小版 */
+.wlq_hero_small {
+  padding: 28px 24px;
+}
+
+.wlq_title_small {
+  font-size: 28px;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+/* ========== 表单 ========== */
+.wlq_form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wlq_form_label {
+  font-size: 15px;
+  color: #cfe3ff;
+  margin-top: 8px;
+}
+
+.wlq_form_input {
+  padding: 12px 16px;
+  font-size: 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #eaf2ff;
+  outline: none;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.wlq_form_input:focus {
+  border-color: rgba(126, 232, 250, 0.6);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.wlq_btn {
+  margin-top: 18px;
+  padding: 13px 20px;
+  font-size: 16px;
+  letter-spacing: 2px;
+  border: none;
+  border-radius: 10px;
+  color: #08272e;
+  background: linear-gradient(90deg, #7ee8fa, #aef1ff);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.wlq_btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(126, 232, 250, 0.35);
+}
+
+.wlq_btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ========== 结果显示区 ========== */
+.wlq_result {
+  margin-top: 22px;
+  padding: 16px 18px;
+  font-size: 16px;
+  line-height: 1.7;
+  border-radius: 12px;
+  word-break: break-all;
+}
+
+/* 成功：绿色 */
+.wlq_result_success {
+  color: #7dffb2;
+  background: rgba(90, 230, 150, 0.12);
+  border: 1px solid rgba(125, 255, 178, 0.5);
+}
+
+/* 失败：红色 */
+.wlq_result_error {
+  color: #ff9d9d;
+  background: rgba(255, 90, 90, 0.12);
+  border: 1px solid rgba(255, 157, 157, 0.5);
+}
+
+/* 返回首页 */
+.wlq_back {
+  margin-top: 22px;
+  text-align: center;
+}
+
+.wlq_back_link {
+  display: inline-flex;
+}
